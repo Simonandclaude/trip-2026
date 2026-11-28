@@ -1,5 +1,5 @@
-const CACHE='trip-26fd4494';
-const FILES=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const CACHE='trip-4c6c5d55';
+const FILES=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "private/meta.json", "private/index.bin", "private/d01.bin", "private/d02.bin", "private/d03.bin", "private/d04.bin", "private/d05.bin", "private/d06.bin", "private/d07.bin", "private/d08.bin", "private/d09.bin", "private/d10.bin", "private/d11.bin", "private/d12.bin", "private/d13.bin", "private/d14.bin", "private/d15.bin", "private/d16.bin"];
 const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=='trip-fonts').map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

@@ -305,6 +305,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <a href="#tokyo-tab" data-tab="tokyo">Tokyo</a>
 <a href="#australia-tab" data-tab="australia">Australia</a>
 <a href="#contacts-tab" data-tab="contacts">Hotels and contacts</a>
+<a href="#private-tab" data-tab="private">🔒 Private</a>
 </div></nav>
 
 <main>
@@ -907,11 +908,71 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </section>
 </div></div>
 
+<div class="panel-tab" id="private" hidden><div class="sh">
+<div id="pv-lock">
+<header><div class="eyebrow">Private · family only</div><h1>🔒 Locked</h1>
+<p class="lede">Tickets, visas, booking confirmations and costs. They're stored here scrambled, so only the passphrase opens them. Type it once and this phone stays unlocked, even offline.</p></header>
+<form id="pv-form" class="box" style="max-width:420px;margin-top:16px" autocomplete="off">
+<label for="pv-pass" style="font-weight:600">Passphrase</label>
+<input id="pv-pass" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" style="font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--s-line);border-radius:10px;background:var(--s-bg);color:var(--s-fg)">
+<button id="pv-go" type="submit" style="font:inherit;font-weight:700;padding:11px;border:0;border-radius:10px;background:var(--s-accent);color:#fff">Unlock</button>
+<div id="pv-msg" class="note-s" role="status" aria-live="polite"></div>
+</form>
+</div>
+<div id="pv-body" hidden></div>
+<div id="pv-foot" hidden><button id="pv-out" type="button" style="font:inherit;padding:9px 14px;border:1px solid var(--s-line);border-radius:10px;background:var(--s-surface);color:var(--s-fg)">Lock this phone</button></div>
+</div></div>
+<style>
+.pv-doc{display:grid;gap:6px}.pv-doc .g{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--s-muted);font-weight:600}
+.pv-doc .row{display:flex;gap:8px;flex-wrap:wrap}.pv-doc button{font:inherit;font-weight:600;padding:8px 14px;border-radius:9px;border:1px solid var(--s-line);background:var(--s-bg);color:var(--s-accent)}
+#private .tbl table{min-width:560px}
+</style>
+<script>
+(function(){
+  var DB='trip-private',ST='k',key=null,docs=[];
+  function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+  function idb(){return new Promise(function(res,rej){var r=indexedDB.open(DB,1);r.onupgradeneeded=function(){r.result.createObjectStore(ST);};r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});}
+  function kv(mode,fn){return idb().then(function(db){return new Promise(function(res,rej){var t=db.transaction(ST,mode),q=fn(t.objectStore(ST));t.oncomplete=function(){res(q&&q.result);};t.onerror=function(){rej(t.error);};});});}
+  function getBin(p){return fetch(p).then(function(r){if(!r.ok)throw new Error('fetch');return r.arrayBuffer();});}
+  function dec(buf){var u=new Uint8Array(buf);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12));}
+  function derive(pw){return fetch('private/meta.json').then(function(r){return r.json();}).then(function(m){
+    return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']).then(function(base){
+      return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(m.salt),iterations:m.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);});});}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function show(b){
+    var body=document.getElementById('pv-body');body.innerHTML=b.html;
+    var s=document.createElement('script');s.textContent=b.js;body.appendChild(s);
+    docs=b.docs;var h='';docs.forEach(function(d,i){h+='<div class="box pv-doc"><span class="g">'+esc(d.g)+'</span><b>'+esc(d.t)+'</b><div class="row"><button type="button" data-i="'+i+'" data-a="open">Open</button>'+(navigator.share?'<button type="button" data-i="'+i+'" data-a="share">Save or share</button>':'')+'</div></div>';});
+    document.getElementById('pv-docs').innerHTML=h;
+    var KEY='trip-todo-v1',done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+    body.querySelectorAll('.todo input[type=checkbox]').forEach(function(cb){var li=cb.closest('li');if(cb.id in done){cb.checked=!!done[cb.id];li.classList.toggle('done',cb.checked);}
+      cb.addEventListener('change',function(){li.classList.toggle('done',cb.checked);done[cb.id]=cb.checked;try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}});});
+    document.getElementById('pv-lock').hidden=true;body.hidden=false;document.getElementById('pv-foot').hidden=false;
+  }
+  function openIndex(){return getBin('private/index.bin').then(dec).then(function(p){show(JSON.parse(new TextDecoder().decode(p)));});}
+  document.getElementById('pv-docs')||0;
+  document.addEventListener('click',function(e){var bt=e.target.closest&&e.target.closest('#pv-docs button');if(!bt)return;var d=docs[+bt.dataset.i];
+    var w=bt.dataset.a==='open'?window.open('','_blank'):null;
+    getBin('private/'+d.f).then(dec).then(function(p){var name=d.t.replace(/[^\w\s-]/g,'').trim()+'.pdf';
+      if(bt.dataset.a==='share'){var f=new File([p],name,{type:'application/pdf'});return navigator.share({files:[f],title:d.t}).catch(function(){});}
+      var url=URL.createObjectURL(new Blob([p],{type:'application/pdf'}));if(w){w.location.href=url;}else{location.href=url;}
+    }).catch(function(){if(w)w.close();alert('Could not open this document. Open the site once with signal, then try again.');});});
+  var form=document.getElementById('pv-form'),msg=document.getElementById('pv-msg');
+  form.addEventListener('submit',function(e){e.preventDefault();var pw=document.getElementById('pv-pass').value;if(!pw)return;
+    msg.textContent='Checking…';document.getElementById('pv-go').disabled=true;
+    derive(pw).then(function(k){key=k;return openIndex();}).then(function(){document.getElementById('pv-pass').value='';msg.textContent='';return kv('readwrite',function(st){return st.put(key,'key');}).catch(function(){});})
+    .catch(function(){key=null;msg.textContent="That passphrase didn't work. Check capitals and spaces.";})
+    .then(function(){document.getElementById('pv-go').disabled=false;});});
+  document.getElementById('pv-out').addEventListener('click',function(){kv('readwrite',function(st){return st.delete('key');}).catch(function(){}).then(function(){location.reload();});});
+  try{kv('readonly',function(st){return st.get('key');}).then(function(k){if(k){key=k;return openIndex().catch(function(){key=null;});}}).catch(function(){});}catch(e){}
+})();
+</script>
+
 </main>
 
 <script>
 (function(){
-  var tabs=['tokyo','australia','contacts'];
+  var tabs=['tokyo','australia','contacts','private'];
   var links=document.querySelectorAll('.tabs a[data-tab]');
   function show(name){
     tabs.forEach(function(t){var el=document.getElementById(t);if(el)el.hidden=(t!==name);});

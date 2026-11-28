@@ -1,0 +1,1 @@
+{"kdf": "PBKDF2-SHA256", "iter": 600000, "salt": "sYFLEkJ4FkFveB9r4FFy5A==", "cipher": "AES-256-GCM"}
