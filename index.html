@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#25408f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trip 2026">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Tokyo and Australia Trip</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a sticky tab bar over five panels. Tokyo and Australia keep their own palettes; the shell, costs and to-do use the neutral set below. */
+:root{--s-bg:#f4f6f8;--s-surface:#ffffff;--s-fg:#18202b;--s-muted:#566170;--s-line:#d9dee5;--s-accent:#25408f;--s-ok-bg:#e3f4ee;--s-ok-fg:#0d5e45;--s-warn-bg:#fff4dc;--s-warn-fg:#714400;--s-bad-bg:#fde8e6;--s-bad-fg:#8a1c13;--s-land:#eceff3;
+--s-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--s-display:"Outfit","Inter",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s-bg:#11151b;--s-surface:#191f27;--s-fg:#e7ebf1;--s-muted:#9ca8b8;--s-line:#2b3441;--s-accent:#8fa8ff;--s-ok-bg:#13302a;--s-ok-fg:#5fd0b0;--s-warn-bg:#33270f;--s-warn-fg:#f5d48c;--s-bad-bg:#3a1714;--s-bad-fg:#ffb4aa;--s-land:#1d242e;color-scheme:dark}}
+:root[data-theme="dark"]{--s-bg:#11151b;--s-surface:#191f27;--s-fg:#e7ebf1;--s-muted:#9ca8b8;--s-line:#2b3441;--s-accent:#8fa8ff;--s-ok-bg:#13302a;--s-ok-fg:#5fd0b0;--s-warn-bg:#33270f;--s-warn-fg:#f5d48c;--s-bad-bg:#3a1714;--s-bad-fg:#ffb4aa;--s-land:#1d242e;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--s-bg);color:var(--s-fg);font-family:var(--s-body);font-size:15px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--s-surface)}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--s-surface);border-bottom:1px solid var(--s-line)}
+.tabs-in{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:0 0 auto;text-decoration:none;color:var(--s-muted);font-weight:600;font-size:14.5px;padding:14px 12px 11px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a[aria-current="page"]{color:var(--s-fg);border-bottom-color:var(--s-accent)}
+.tabs a:focus-visible{outline:2px solid var(--s-accent);outline-offset:-2px}
+.brand{flex:0 0 auto;font-family:var(--s-display);font-weight:800;color:var(--s-fg);padding:14px 14px 11px 0;white-space:nowrap}
+.panel-tab{min-height:60vh}
+/* shell pages */
+.sh{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:grid;gap:24px}
+.sh h1,.sh h2,.sh h3{font-family:var(--s-display);margin:0;text-wrap:balance}
+.sh h1{font-size:clamp(28px,5vw,38px);font-weight:800}
+.sh h2{font-size:21px}
+.sh h3{font-size:17px}
+.sh a{color:var(--s-accent)}
+.sh .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--s-muted);font-weight:600}
+.sh .lede{color:var(--s-muted);margin:6px 0 0;max-width:68ch}
+.sh section{display:grid;gap:10px;min-width:0}
+.box{background:var(--s-surface);border:1px solid var(--s-line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;min-width:0}
+.tbl{overflow-x:auto;background:var(--s-surface);border:1px solid var(--s-line);border-radius:12px}
+.tbl table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+.tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--s-line);vertical-align:top}
+.tbl th{font-family:var(--s-display);font-size:13px;color:var(--s-muted);font-weight:700}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tfoot td{font-weight:700;border-top:2px solid var(--s-line)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--s-ok-bg);color:var(--s-ok-fg)}
+.pill.warn{background:var(--s-warn-bg);color:var(--s-warn-fg)}
+.pill.bad{background:var(--s-bad-bg);color:var(--s-bad-fg)}
+.pill.est{background:var(--s-land);color:var(--s-muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{background:var(--s-surface);border:1px solid var(--s-line);border-radius:12px;padding:12px 14px;display:grid;gap:2px}
+.tile .v{font-family:var(--s-display);font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.tile .l{font-size:13px;color:var(--s-muted)}
+.rates{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px}
+.rates label{display:flex;gap:6px;align-items:center}
+.rates input{width:84px;font:inherit;padding:6px 8px;border:1px solid var(--s-line);border-radius:8px;background:var(--s-surface);color:var(--s-fg)}
+.note-s{font-size:13px;color:var(--s-muted)}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.todo li{background:var(--s-surface);border:1px solid var(--s-line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:28px 1fr;gap:4px 10px;align-items:start}
+.todo li.urgent{border:1.5px solid var(--s-bad-fg)}
+.todo input{width:20px;height:20px;margin:2px 0 0}
+.todo label{font-weight:600}
+.todo .d{grid-column:2;font-size:13.5px;color:var(--s-muted)}
+.todo li.done label{text-decoration:line-through;color:var(--s-muted)}
+.jp{font-size:21px;line-height:1.5;font-weight:700;background:var(--s-land);border-radius:10px;padding:12px 14px;overflow-wrap:anywhere}
+.stays{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+#tokyo{
+  --bg:#f6f7fa; --surface:#ffffff; --fg:#1b2030; --muted:#5d6478; --line:#dfe2ea;
+  --ai:#25408f;        
+  --boat:#1d8fa6;      
+  --rail:#e8891c;      
+  --oedo:#b6007a;      
+  --yuri:#2f6fd0; --yamanote:#6cbb5a; --sobu:#e0b400; --tozai:#0a8fbf; --yurakucho:#b8954a; --marunouchi:#e60012; --keikyu:#d7262e; --asakusa:#e85298;
+  --warn-bg:#fff4dc; --warn-fg:#7a4a00; --warn-line:#f0cf87;
+  --water:#dcebf3; --park:#e2efdd; --land:#eef0f4;
+  --display:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #tokyo{
+  --bg:#12151d; --surface:#1a1e29; --fg:#e8eaf1; --muted:#9aa1b5; --line:#2c3242;
+  --ai:#8fa8ff; --boat:#4cc3da; --rail:#ffad4d; --oedo:#ff5cbc; --yuri:#7aa9ff; --yamanote:#8fd47d; --sobu:#ffd43b;
+  --warn-bg:#33270f; --warn-fg:#f5d48c; --warn-line:#6b5220;
+  --water:#1c2d3a; --park:#1f2e22; --land:#1a1e29; color-scheme:dark}}
+:root[data-theme="dark"] #tokyo{
+  --bg:#12151d; --surface:#1a1e29; --fg:#e8eaf1; --muted:#9aa1b5; --line:#2c3242;
+  --ai:#8fa8ff; --boat:#4cc3da; --rail:#ffad4d; --oedo:#ff5cbc; --yuri:#7aa9ff; --yamanote:#8fd47d; --sobu:#ffd43b;
+  --warn-bg:#33270f; --warn-fg:#f5d48c; --warn-line:#6b5220;
+  --water:#1c2d3a; --park:#1f2e22; --land:#1a1e29; color-scheme:dark}
+#tokyo{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+#tokyo .wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:grid;gap:28px}
+#tokyo h1,#tokyo h2,#tokyo h3{font-family:var(--display);text-wrap:balance;margin:0}
+#tokyo h1{font-size:clamp(28px,5vw,40px);font-weight:900;letter-spacing:-.01em}
+#tokyo h2{font-size:21px;font-weight:700}
+#tokyo h3{font-size:18px;font-weight:700}
+#tokyo a{color:var(--ai)}
+#tokyo a:focus-visible{outline:2px solid var(--ai);outline-offset:2px;border-radius:3px}
+#tokyo .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+#tokyo .lede{color:var(--muted);max-width:65ch;margin:8px 0 0}
+#tokyo header{display:grid;gap:6px}
+#tokyo .note{background:var(--warn-bg);color:var(--warn-fg);border:1px solid var(--warn-line);border-radius:10px;padding:12px 14px;font-size:14px}
+#tokyo .note b{font-weight:600}
+#tokyo .notes{display:grid;gap:10px}
+#tokyo .mapcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#tokyo .mapcard svg{display:block;width:100%;height:auto}
+#tokyo .mapfoot{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);align-items:center}
+#tokyo .key{display:inline-flex;gap:6px;align-items:center}
+#tokyo .key i{display:inline-block;width:22px;height:0;border-top:3px solid}
+#tokyo .btns{display:flex;flex-wrap:wrap;gap:10px}
+#tokyo .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ai);color:var(--surface);text-decoration:none;font-weight:600;padding:10px 14px;border-radius:999px;font-size:14px}
+#tokyo .btn.alt{background:transparent;color:var(--ai);border:1.5px solid var(--ai)}
+#tokyo .stops{list-style:none;margin:0;padding:0;display:grid;gap:0}
+#tokyo .stop{display:grid;grid-template-columns:64px 1fr;gap:0 16px;position:relative}
+#tokyo .stop .rail{display:flex;flex-direction:column;align-items:center}
+#tokyo .num{width:38px;height:38px;border-radius:50%;background:var(--surface);border:3px solid var(--ai);display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:16px;color:var(--ai);flex:none}
+#tokyo .stop.opt .num{border-style:dashed}
+#tokyo .stop.unbooked .num{border-color:var(--warn-line);color:var(--warn-fg);background:var(--warn-bg)}
+#tokyo .rail .seg{flex:1;width:3px;background:var(--line);margin-top:4px}
+#tokyo .time{font-family:var(--display);font-weight:700;font-size:13px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+#tokyo .body{min-width:0;padding-bottom:26px;display:grid;gap:8px}
+#tokyo .body h3{padding-top:6px}
+#tokyo .tags{display:flex;flex-wrap:wrap;gap:6px}
+#tokyo .tag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--land);color:var(--muted);border:1px solid var(--line)}
+#tokyo .tag.warn{background:var(--warn-bg);color:var(--warn-fg);border-color:var(--warn-line)}
+#tokyo .facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:14px}
+#tokyo .facts dt{color:var(--muted);font-weight:500}
+#tokyo .facts dd{margin:0;min-width:0}
+#tokyo .links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;font-weight:500}
+#tokyo .body p{margin:0;max-width:65ch}
+#tokyo .leg{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;padding:0 0 22px}
+#tokyo .leg .dot{width:9px;height:9px;border-radius:50%;flex:none}
+#tokyo .photos{font-size:13px;color:var(--muted)}
+#tokyo footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:grid;gap:6px}
+@media (max-width:520px){#tokyo .stop{grid-template-columns:44px 1fr;gap:0 12px}
+#tokyo .num{width:32px;height:32px;font-size:14px}
+#tokyo .facts{grid-template-columns:1fr}
+#tokyo .facts dt{margin-top:4px}}
+#tokyo .lbl{font-family:var(--body);font-size:13px;font-weight:600;fill:var(--fg)}
+#tokyo .lbl.sm{font-size:11.5px;font-weight:500;fill:var(--muted)}
+#tokyo .pin circle{fill:var(--surface);stroke:var(--ai);stroke-width:3}
+#tokyo .pin text{font-family:var(--display);font-weight:900;font-size:12px;fill:var(--ai);text-anchor:middle;dominant-baseline:central}
+#tokyo .trip{list-style:none;margin:0 0 26px;padding:12px 14px;display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:14px}
+#tokyo .trip li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+#tokyo .trip .ttl{font-family:var(--display);font-weight:700;font-size:13px;color:var(--muted);grid-column:1/-1}
+#tokyo .ln{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 6px;border-radius:6px;border:2.5px solid var(--c);color:var(--fg);font-family:var(--display);font-weight:900;font-size:12px;background:var(--surface);font-variant-numeric:tabular-nums}
+#tokyo .ln.walk{border-style:dotted;border-color:var(--muted);color:var(--muted)}
+#tokyo .code{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tokyo .trip-wrap{padding-left:80px}
+@media (max-width:520px){#tokyo .trip-wrap{padding-left:0}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #tokyo{--tozai:#4cc6f0;--yurakucho:#e0c07a;--marunouchi:#ff6b6b;--keikyu:#ff6b70;--asakusa:#ff8cc0;--fish:#5fd0b0;--fish-bg:#13302a}}
+:root[data-theme="dark"] #tokyo{--tozai:#4cc6f0;--yurakucho:#e0c07a;--marunouchi:#ff6b6b;--keikyu:#ff6b70;--asakusa:#ff8cc0;--fish:#5fd0b0;--fish-bg:#13302a}
+#tokyo{--fish:#0f7a5f;--fish-bg:#e3f4ee}
+#tokyo .daynav{display:flex;flex-wrap:wrap;gap:8px}
+#tokyo .daynav a{text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+#tokyo .day{display:grid;gap:16px;scroll-margin-top:12px}
+#tokyo .dayhead{display:grid;gap:6px;border-top:3px solid var(--ai);padding-top:14px}
+#tokyo .dayhead .eyebrow{color:var(--ai)}
+#tokyo .mini{list-style:none;margin:0;padding:0;display:grid;gap:0}
+#tokyo .mini li.s{display:grid;grid-template-columns:56px 1fr;gap:0 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+#tokyo .mini li.s:last-child{border-bottom:0}
+#tokyo .mini .t{font-family:var(--display);font-weight:700;font-size:14px;color:var(--ai);font-variant-numeric:tabular-nums;padding-top:1px}
+#tokyo .mini .w{display:grid;gap:4px;min-width:0}
+#tokyo .mini .w b{font-family:var(--display);font-size:16px}
+#tokyo .mini .w p{margin:0;font-size:14px;color:var(--muted);max-width:68ch}
+#tokyo .mini li.go{display:grid;grid-template-columns:56px 1fr;gap:0 14px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+#tokyo .mini li.go .lns{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+#tokyo .dayfoot{display:flex;flex-wrap:wrap;gap:10px}
+#tokyo h3.eat-h{font-size:17px;margin-top:4px}
+#tokyo .eat{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+#tokyo .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px;align-content:start;font-size:14px}
+#tokyo .card .nm{font-family:var(--display);font-weight:700;font-size:15.5px}
+#tokyo .card .meal{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+#tokyo .card p{margin:0}
+#tokyo .pesc{background:var(--fish-bg);color:var(--fish);border-radius:8px;padding:6px 9px;font-size:13px}
+#tokyo .pesc b{font-weight:700}
+#tokyo .card .links{font-size:13px}
+#tokyo .tag.ok{background:var(--fish-bg);color:var(--fish);border-color:transparent}
+#tokyo .legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted)}
+#tokyo table.status{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#tokyo table.status th,#tokyo table.status td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+#tokyo table.status th{font-family:var(--display);font-size:13px;color:var(--muted);font-weight:700}
+#tokyo table.status tr:last-child td{border-bottom:0}
+@media (max-width:520px){#tokyo .mini li.s,#tokyo .mini li.go{grid-template-columns:44px 1fr;gap:0 10px}
+#tokyo table.status th:nth-child(3),#tokyo table.status td:nth-child(3){display:none}}
+#tokyo .ll{font-family:var(--display);font-weight:700;font-size:12.5px;fill:var(--fg)}
+#tokyo .sn{font-family:var(--body);font-weight:600;font-size:14px;fill:var(--fg)}
+#tokyo .sc{font-family:var(--body);font-weight:500;font-size:12px;fill:var(--muted)}
+#tokyo .st{font-family:var(--display);font-weight:700;font-size:14.5px;fill:var(--fg)}
+#tokyo .sp{font-family:var(--display);font-weight:900;font-size:12.5px}
+@media (max-width:600px){#tokyo .mapcard{overflow-x:auto}
+#tokyo .mapcard svg{min-width:660px}}
+#tokyo .wrap{grid-template-columns:minmax(0,1fr)}
+#australia{
+  --bg:#f5f7f6; --surface:#ffffff; --fg:#17211f; --muted:#56635f; --line:#dbe3e0;
+  --ai:#0f6a73;           
+  --gum:#4f7a3a;          
+  --sand:#b7791f;
+  --warn-bg:#fff4dc; --warn-fg:#7a4a00; --warn-line:#f0cf87;
+  --bad-bg:#fde8e6; --bad-fg:#8f1d14; --bad-line:#f2b3ab;
+  --ok-bg:#e3f4ee; --ok-fg:#0f6a4f;
+  --land:#eef2f1;
+  --display:"Outfit",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #australia{
+  --bg:#111816; --surface:#18211f; --fg:#e6eeeb; --muted:#9aaba6; --line:#2a3633;
+  --ai:#5fc6cf; --gum:#9bcf7f; --sand:#e8b25c;
+  --warn-bg:#33270f; --warn-fg:#f5d48c; --warn-line:#6b5220;
+  --bad-bg:#3a1714; --bad-fg:#ffb4aa; --bad-line:#6e2a22;
+  --ok-bg:#13302a; --ok-fg:#5fd0b0; --land:#18211f; color-scheme:dark}}
+:root[data-theme="dark"] #australia{
+  --bg:#111816; --surface:#18211f; --fg:#e6eeeb; --muted:#9aaba6; --line:#2a3633;
+  --ai:#5fc6cf; --gum:#9bcf7f; --sand:#e8b25c;
+  --warn-bg:#33270f; --warn-fg:#f5d48c; --warn-line:#6b5220;
+  --bad-bg:#3a1714; --bad-fg:#ffb4aa; --bad-line:#6e2a22;
+  --ok-bg:#13302a; --ok-fg:#5fd0b0; --land:#18211f; color-scheme:dark}
+#australia *{box-sizing:border-box}
+#australia{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+#australia .wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:grid;gap:28px}
+#australia h1,#australia h2,#australia h3{font-family:var(--display);text-wrap:balance;margin:0}
+#australia h1{font-size:clamp(28px,5vw,40px);font-weight:800;letter-spacing:-.01em}
+#australia h2{font-size:22px;font-weight:700}
+#australia h3{font-size:18px;font-weight:700}
+#australia a{color:var(--ai)}
+#australia a:focus-visible{outline:2px solid var(--ai);outline-offset:2px;border-radius:3px}
+#australia .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+#australia .lede{color:var(--muted);max-width:68ch;margin:8px 0 0}
+#australia header{display:grid;gap:6px}
+#australia .note{background:var(--warn-bg);color:var(--warn-fg);border:1px solid var(--warn-line);border-radius:10px;padding:12px 14px;font-size:14px}
+#australia .note.bad{background:var(--bad-bg);color:var(--bad-fg);border-color:var(--bad-line)}
+#australia .note.ok{background:var(--ok-bg);color:var(--ok-fg);border-color:transparent}
+#australia .note b{font-weight:700}
+#australia .notes{display:grid;gap:10px}
+#australia .daynav{display:flex;flex-wrap:wrap;gap:8px}
+#australia .daynav a{text-decoration:none;font-weight:600;font-size:13.5px;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+#australia .tag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--land);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+#australia .tag.warn{background:var(--warn-bg);color:var(--warn-fg);border-color:var(--warn-line)}
+#australia .tag.bad{background:var(--bad-bg);color:var(--bad-fg);border-color:var(--bad-line)}
+#australia .tag.ok{background:var(--ok-bg);color:var(--ok-fg);border-color:transparent}
+#australia .tags{display:flex;flex-wrap:wrap;gap:6px}
+#australia table.status{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#australia table.status th,#australia table.status td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+#australia table.status th{font-family:var(--display);font-size:13px;color:var(--muted);font-weight:700}
+#australia table.status tr:last-child td{border-bottom:0}
+#australia .nights{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#australia .night{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;display:grid;gap:3px}
+#australia .night b{font-family:var(--display);font-size:14px}
+#australia .night.gap{border:1.5px dashed var(--warn-line);background:var(--warn-bg);color:var(--warn-fg)}
+#australia .night.clash{border:1.5px solid var(--bad-line);background:var(--bad-bg);color:var(--bad-fg)}
+#australia .shapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+#australia .shape{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px;align-content:start;font-size:14px}
+#australia .shape.rec{border:2px solid var(--ai)}
+#australia .shape h3{font-size:17px}
+#australia .shape ul{margin:0;padding-left:18px;display:grid;gap:3px}
+#australia .shape p{margin:0}
+#australia .day{display:grid;gap:16px;scroll-margin-top:12px}
+#australia .dayhead{display:grid;gap:6px;border-top:3px solid var(--ai);padding-top:14px}
+#australia .dayhead .eyebrow{color:var(--ai)}
+#australia .day.road .dayhead{border-top-color:var(--gum)}
+#australia .day.road .dayhead .eyebrow{color:var(--gum)}
+#australia .mini{list-style:none;margin:0;padding:0;display:grid}
+#australia .mini li.s{display:grid;grid-template-columns:56px 1fr;gap:0 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+#australia .mini li.s:last-child{border-bottom:0}
+#australia .mini .t{font-family:var(--display);font-weight:700;font-size:14px;color:var(--ai);font-variant-numeric:tabular-nums;padding-top:1px}
+#australia .mini .w{display:grid;gap:4px;min-width:0}
+#australia .mini .w b{font-family:var(--display);font-size:16px}
+#australia .mini .w p{margin:0;font-size:14px;color:var(--muted);max-width:70ch}
+#australia .mini li.go{display:grid;grid-template-columns:56px 1fr;gap:0 14px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+#australia .mini li.go .lns{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+#australia .car{display:inline-grid;place-items:center;font-size:11px;font-weight:700;color:#fff;background:var(--gum);border-radius:5px;padding:1px 6px;font-family:var(--display)}
+#australia .train{display:inline-grid;place-items:center;font-size:11px;font-weight:700;color:#fff;background:#f39200;border-radius:5px;padding:1px 6px;font-family:var(--display)}
+#australia .ferry{display:inline-grid;place-items:center;font-size:11px;font-weight:700;color:#fff;background:#00774b;border-radius:5px;padding:1px 6px;font-family:var(--display)}
+#australia .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+#australia .variant{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 14px}
+#australia .variant > .vh{font-family:var(--display);font-weight:700;font-size:14px;padding:10px 0 2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#australia .variant .mini li.s,#australia .variant .mini li.go{grid-template-columns:48px 1fr;gap:0 10px}
+#australia h3.eat-h{font-size:17px;margin-top:4px}
+#australia .eat{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+#australia .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px;align-content:start;font-size:14px}
+#australia .card .nm{font-family:var(--display);font-weight:700;font-size:15.5px}
+#australia .card .meal{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+#australia .card p{margin:0}
+#australia .pesc{background:var(--ok-bg);color:var(--ok-fg);border-radius:8px;padding:6px 9px;font-size:13px}
+#australia .pesc b{font-weight:700}
+#australia .links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;font-weight:500}
+#australia .legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted)}
+#australia footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:grid;gap:6px}
+@media (max-width:520px){#australia .mini li.s,#australia .mini li.go{grid-template-columns:44px 1fr;gap:0 10px}
+#australia table.status th:nth-child(3),#australia table.status td:nth-child(3){display:none}}
+#australia .wrap{grid-template-columns:minmax(0,1fr)}
+#tokyo{background:var(--bg)}#australia{background:var(--bg)}
+</style>
+</head>
+<body>
+
+
+<nav class="tabs" aria-label="Trip sections"><div class="tabs-in">
+<span class="brand">Our trip</span>
+<a href="#tokyo-tab" data-tab="tokyo">Tokyo</a>
+<a href="#australia-tab" data-tab="australia">Australia</a>
+<a href="#contacts-tab" data-tab="contacts">Hotels and contacts</a>
+</div></nav>
+
+<main>
+<div class="panel-tab" id="tokyo"><div class="wrap"><header>
+  <div class="eyebrow">Tokyo · Sunday 13 to Wednesday 16 December 2026</div>
+  <h1>Tokyo in three and a half days</h1>
+  <p class="lede">The whole Tokyo leg as it stands on 28 November, from landing at Haneda on Sunday morning to the 05:30 taxi on Wednesday. Four adults, all three nights at Hotel Metropolitan Edmont, Iidabashi. Each day has its stops, the trains, and where to eat nearby. Every restaurant card says what works for a pescatarian.</p>
+</header>
+
+<nav class="daynav" aria-label="Days">
+  <a href="#sun">Sun 13 · Arrival and Harajuku</a>
+  <a href="#mon">Mon 14 · East Tokyo and Shibuya</a>
+  <a href="#tue">Tue 15 · Ginza and the palace</a>
+  <a href="#wed">Wed 16 · Out</a>
+  <a href="#notes">Food notes</a>
+</nav>
+
+<!-- SUNDAY -->
+<section class="day" id="sun">
+  <div class="dayhead">
+    <div class="eyebrow">Day 1 · Sunday 13 December</div>
+    <h2>Arrival, Harajuku, micro pigs and the Marunouchi lights</h2>
+  </div>
+  <section class="mapcard" aria-label="Route map, sun"><svg viewBox="0 0 880 640" role="img" aria-labelledby="maptitle1">
+  <title id="maptitle1">Route map for Sunday: Haneda to Iidabashi, out to Harajuku, back to the hotel, then Marunouchi and Tokyo Station</title>
+  <rect x="0" y="0" width="880" height="640" fill="var(--land)"/>
+  <ellipse cx="860" cy="640" rx="220" ry="90" fill="var(--water)"/>
+  <ellipse cx="95" cy="330" rx="85" ry="110" fill="var(--park)"/>
+  <text class="lbl sm" x="95" y="215" text-anchor="middle">Yoyogi Park</text>
+  <ellipse cx="600" cy="300" rx="45" ry="45" fill="var(--park)"/>
+  <text class="lbl sm" x="600" y="300" text-anchor="middle">Imperial</text>
+  <text class="lbl sm" x="600" y="314" text-anchor="middle">Palace</text>
+  <path d="M720 590 L600 470" stroke="var(--keikyu)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M600 470 L560 410" stroke="var(--asakusa)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M560 410 L500 330 L470 200 L430 130" stroke="var(--oedo)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M430 130 L200 130" stroke="var(--sobu)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200 130 L200 260" stroke="var(--yamanote)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M430 130 L540 165 L640 190" stroke="var(--tozai)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200 260 L110 300 L200 260 L260 330 L330 450 L340 350 L265 300 L200 260" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M640 190 L665 250 L665 330" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g><rect x="553" y="538" width="97" height="24" rx="7" fill="var(--surface)" stroke="var(--keikyu)" stroke-width="2.5"/><text x="601" y="550" text-anchor="middle" dominant-baseline="central" class="ll">Keikyu line</text></g>
+  <g><rect x="444" y="416" width="104" height="24" rx="7" fill="var(--surface)" stroke="var(--asakusa)" stroke-width="2.5"/><text x="496" y="428" text-anchor="middle" dominant-baseline="central" class="ll">Asakusa line</text></g>
+  <g><rect x="385" y="228" width="83" height="24" rx="7" fill="var(--surface)" stroke="var(--oedo)" stroke-width="2.5"/><text x="427" y="240" text-anchor="middle" dominant-baseline="central" class="ll">Oedo line</text></g>
+  <g><rect x="241" y="118" width="148" height="24" rx="7" fill="var(--surface)" stroke="var(--sobu)" stroke-width="2.5"/><text x="315" y="130" text-anchor="middle" dominant-baseline="central" class="ll">JR Chuo-Sobu local</text></g>
+  <g><rect x="208" y="183" width="97" height="24" rx="7" fill="var(--surface)" stroke="var(--yamanote)" stroke-width="2.5"/><text x="257" y="195" text-anchor="middle" dominant-baseline="central" class="ll">JR Yamanote</text></g>
+  <g><rect x="505" y="128" width="90" height="24" rx="7" fill="var(--surface)" stroke="var(--tozai)" stroke-width="2.5"/><text x="550" y="140" text-anchor="middle" dominant-baseline="central" class="ll">Tozai line</text></g>
+  <circle cx="720" cy="590" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="706" y="590" text-anchor="end" dominant-baseline="central">Haneda Airport T3</text>
+  <text class="sc" x="706" y="605" text-anchor="end" dominant-baseline="central">KK16 · land 08:45</text>
+  <circle cx="600" cy="470" r="6" fill="var(--surface)" stroke="var(--fg)" stroke-width="2.5"/>
+  <text class="sn" x="588" y="470" text-anchor="end" dominant-baseline="central">Sengakuji</text>
+  <text class="sc" x="588" y="485" text-anchor="end" dominant-baseline="central">trains run through</text>
+  <circle cx="560" cy="410" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="574" y="410" text-anchor="start" dominant-baseline="central">Daimon</text>
+  <text class="sc" x="574" y="425" text-anchor="start" dominant-baseline="central">A09 → E20 · change</text>
+  <circle cx="430" cy="130" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="418" y="156" text-anchor="end" dominant-baseline="central">Iidabashi</text>
+  <text class="sc" x="418" y="171" text-anchor="end" dominant-baseline="central">E06 · JB16 · T06</text>
+  <circle cx="200" cy="130" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="186" y="108" text-anchor="end" dominant-baseline="central">Yoyogi</text>
+  <text class="sc" x="186" y="123" text-anchor="end" dominant-baseline="central">JB11 → JY18 · change</text>
+  <circle cx="200" cy="260" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="186" y="246" text-anchor="end" dominant-baseline="central">Harajuku</text>
+  <text class="sc" x="186" y="261" text-anchor="end" dominant-baseline="central">JY19</text>
+  <circle cx="640" cy="190" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="654" y="180" text-anchor="start" dominant-baseline="central">Otemachi</text>
+  <text class="sc" x="654" y="195" text-anchor="start" dominant-baseline="central">T09</text>
+  <rect x="417" y="47" width="26" height="26" rx="6" fill="var(--ai)"/><text x="430" y="61" text-anchor="middle" dominant-baseline="central" font-family="var(--display)" font-weight="900" font-size="14" fill="var(--surface)">H</text>
+  <text class="st" x="450" y="58" text-anchor="start" dominant-baseline="central">Hotel Metropolitan Edmont</text>
+  <text class="sc" x="450" y="74" text-anchor="start" dominant-baseline="central">Bags 11:30 · Step 5 check-in 15:30</text>
+  <circle cx="110" cy="300" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="80" y="311" width="60" height="22" rx="11" fill="var(--ai)"/><text x="110" y="322" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 1</text>
+  <text class="st" x="110" y="346" text-anchor="middle" dominant-baseline="central">Meiji Jingu</text>
+  <text class="sc" x="110" y="362" text-anchor="middle" dominant-baseline="central">12:00</text>
+  <circle cx="330" cy="450" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="300" y="461" width="60" height="22" rx="11" fill="var(--ai)"/><text x="330" y="472" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 2</text>
+  <text class="st" x="330" y="496" text-anchor="middle" dominant-baseline="central">Lunch, Omotesando</text>
+  <text class="sc" x="330" y="512" text-anchor="middle" dominant-baseline="central">13:30</text>
+  <circle cx="340" cy="350" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="350" y="339" width="60" height="22" rx="11" fill="var(--ai)"/><text x="380" y="350" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 3</text>
+  <text class="st" x="416" y="350" dominant-baseline="central">Takeshita Street</text>
+  <text class="sc" x="416" y="365" dominant-baseline="central">14:10</text>
+  <circle cx="265" cy="300" r="6" fill="var(--warn-fg)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="275" y="289" width="60" height="22" rx="11" fill="var(--warn-bg)" stroke="var(--warn-line)" stroke-width="1.5"/><text x="305" y="300" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--warn-fg)">Step 4</text>
+  <text class="st" x="341" y="300" dominant-baseline="central">Mipig Café</text>
+  <text class="sc" x="341" y="315" dominant-baseline="central">14:30 · not booked</text>
+  <circle cx="665" cy="250" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="675" y="239" width="60" height="22" rx="11" fill="var(--ai)"/><text x="705" y="250" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 6</text>
+  <text class="st" x="741" y="250" dominant-baseline="central">Marunouchi lights</text>
+  <text class="sc" x="741" y="265" dominant-baseline="central">17:00 · Naka-dori</text>
+  <circle cx="665" cy="330" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="675" y="319" width="60" height="22" rx="11" fill="var(--ai)"/><text x="705" y="330" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 7</text>
+  <text class="st" x="741" y="330" dominant-baseline="central">Ramen Street</text>
+  <text class="sc" x="741" y="345" dominant-baseline="central">18:30 · Tokyo Station</text>
+  <text class="sc" x="16" y="625" text-anchor="start" dominant-baseline="central">Schematic, not to scale. Step 5 is check-in at the hotel.</text>
+</svg><div class="mapfoot"><span>Lines are drawn in their own colours and named on the map. Station numbers match the platform signs. Step numbers match the list below. On a phone, swipe the map sideways.</span></div></section>
+  <ol class="mini">
+    <li class="s"><div class="t">08:45</div><div class="w"><b>Land at Haneda Terminal 3</b><p>NH204 from Frankfurt. About an hour for immigration (use the Visit Japan Web QR). Buy four Welcome Suica or Pasmo Passport cards and draw yen at the 7-Eleven ATM.</p></div></li>
+    <li class="go"><div class="t">10:30</div><div class="lns"><span class="ln" style="--c:var(--keikyu)">KK</span><span class="ln" style="--c:var(--asakusa)">A</span><span>Keikyu from <span class="code">Haneda T3 KK16</span>, running through on the Asakusa line to <span class="code">Daimon A09</span></span><span class="ln" style="--c:var(--oedo)">E</span><span>Oedo line <span class="code">Daimon E20</span> to <span class="code">Iidabashi E06</span>. About 50 minutes.</span></div></li>
+    <li class="s"><div class="t">11:30</div><div class="w"><b>Drop bags at the Edmont</b><p>Rooms open at 15:00, and check-out is 11:00 on Wednesday.<br><b style="font-size:14px">Hotel Metropolitan Edmont Tokyo</b>, 3-10-8 Iidabashi, Chiyoda-ku, Tokyo 102-8130<br>For a taxi driver: 東京都千代田区飯田橋3-10-8 ホテルメトロポリタン エドモント<br>Phone: <a href="tel:+81332371111">+81 3-3237-1111</a> (in Japan, 03-3237-1111)<br>3 rooms, 3 nights.<br><a href="https://edmont.metropolitan.jp/" target="_blank" rel="noopener">Hotel website</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Metropolitan+Edmont+Tokyo" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.tripadvisor.com/Search?q=Hotel%20Metropolitan%20Edmont%20Tokyo" target="_blank" rel="noopener">TripAdvisor</a></p></div></li>
+    <li class="go"><div class="t">11:35</div><div class="lns"><span class="ln" style="--c:var(--sobu)">JB</span><span>Chuo-Sobu local <span class="code">Iidabashi JB16</span> to <span class="code">Yoyogi JB11</span></span><span class="ln" style="--c:var(--yamanote)">JY</span><span>Yamanote 1 stop to <span class="code">Harajuku JY19</span>. About 20 minutes.</span></div></li>
+    <li class="s"><div class="t">12:00</div><div class="w"><b>Meiji Jingu</b><p>The cedar approach to the shrine. Free. In December it's open 06:40–16:00. <a href="https://www.meijijingu.or.jp/en/visit/" target="_blank" rel="noopener">Official</a> · <a href="https://www.tripadvisor.com/Attraction_Review-g1066456-d320047-Reviews-Meiji_Jingu-Shibuya_Tokyo_Tokyo_Prefecture_Kanto.html" target="_blank" rel="noopener">TripAdvisor</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Meiji+Jingu+Tokyo" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">13:30</div><div class="w"><b>Lunch in Harajuku or Omotesando</b><p>See the options below.</p></div></li>
+    <li class="s"><div class="t">14:10</div><div class="w"><b>Takeshita Street</b><p>A short, packed lane of crêpes and kawaii fashion. <a href="https://www.tripadvisor.com/Attraction_Review-g1066456-d1373780-Reviews-Takeshita_Street-Shibuya_Tokyo_Tokyo_Prefecture_Kanto.html" target="_blank" rel="noopener">TripAdvisor</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Takeshita+Street+Harajuku" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">14:30</div><div class="w"><b>Mipig Café, Takeshita branch</b> <span class="tag warn">Not booked</span><p>Micro pigs in your lap. 25 minutes keeps the day on track. 1-6-10 Jingumae. Be inside before your slot. <a href="https://mipig.cafe/en/locations/harajuku-takeshita" target="_blank" rel="noopener">Official</a> · <a href="https://maps.app.goo.gl/qM7GzqbJLv3tyzG58" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="go"><div class="t">15:00</div><div class="lns"><span class="ln" style="--c:var(--yamanote)">JY</span><span><span class="code">Harajuku JY19</span> to <span class="code">Yoyogi JY18</span></span><span class="ln" style="--c:var(--sobu)">JB</span><span>Chuo-Sobu local to <span class="code">Iidabashi JB16</span>. About 25 minutes.</span></div></li>
+    <li class="s"><div class="t">15:30</div><div class="w"><b>Check in, shower, an hour's rest</b><p>Leave again at 16:45.</p></div></li>
+    <li class="go"><div class="t">16:45</div><div class="lns"><span class="ln" style="--c:var(--tozai)">T</span><span>Tozai line <span class="code">Iidabashi T06</span> to <span class="code">Otemachi T09</span>, 3 stops, then walk underground to Naka-dori.</span></div></li>
+    <li class="s"><div class="t">17:00</div><div class="w"><b>Marunouchi Illumination</b><p>Gold lights along about 1.2 km of Naka-dori, plus Gyoko-dori until 25 December. Free. Runs 12 Nov to 14 Feb. <a href="https://www.marunouchi.com/lp/brightholiday2026/" target="_blank" rel="noopener">Official</a> · <a href="https://metropolisjapan.com/events/marunouchi-illumination-2026-2027/" target="_blank" rel="noopener">Metropolis</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Marunouchi+Naka-dori+Tokyo" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">18:30</div><div class="w"><b>Dinner at Tokyo Ramen Street</b><p>Tokyo Station basement. See below.</p></div></li>
+    <li class="go"><div class="t">20:00</div><div class="lns"><span class="ln" style="--c:var(--tozai)">T</span><span>Tozai line <span class="code">Otemachi T09</span> to <span class="code">Iidabashi T06</span>. Bed by 20:30.</span></div></li>
+  </ol>
+
+  <h3 class="eat-h">Where to eat on Sunday</h3>
+  <div class="eat">
+    <div class="card"><div class="meal">Breakfast · Haneda arrivals</div><div class="nm">Tully's Coffee, T3 arrivals</div><div class="tags"><span class="tag">¥</span><span class="tag">No booking</span><span class="tag">Open 24 hours</span></div><p>Coffee and a bite on the 2nd-floor arrivals level, before the trains. Takes cash. You'll have had breakfast on the plane, so this is just a top-up.</p><div class="pesc"><b>Pescatarian:</b> pastries and sandwiches. Check the fillings.</div><div class="links"><a href="https://tokyo-haneda.com/en/shop_and_dine/detail/tenant_00059.html" target="_blank" rel="noopener">Haneda listing</a></div></div>
+    <div class="card"><div class="meal">Lunch · Harajuku</div><div class="nm">Gonpachi Nori-Temaki</div><div class="tags"><span class="tag">¥–¥¥</span><span class="tag">Walk-in</span><span class="tag">11:30–23:00</span></div><p>Hand rolls made at a counter, each about ¥350–400, or a set of three to six with miso soup. Light and quick, which suits a jet-lagged lunch. Co-Op Olympia 1F, 6-35-3 Jingumae, on Omotesando by Harajuku station.</p><div class="pesc"><b>Pescatarian:</b> very good. Salmon and avocado, tuna, yam with roe, okra. Skip the stewed beef roll.</div><div class="links"><a href="https://www.timeout.com/tokyo/restaurants/gonpachi-nori-temaki-harajuku" target="_blank" rel="noopener">Time Out</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Gonpachi+Nori-Temaki+Harajuku" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Lunch · Omotesando</div><div class="nm">Heiroku Sushi</div><div class="tags"><span class="tag">¥–¥¥</span><span class="tag">Walk-in</span><span class="tag">Queue at peak</span></div><p>Cheap and cheerful conveyor-belt sushi just off Omotesando, at 5-8-5 Jingumae. Easy for four, and you pay by the plate.</p><div class="pesc"><b>Pescatarian:</b> nearly everything. Tamago (egg), cucumber and natto rolls too.</div><div class="links"><a href="https://www.fodors.com/world/asia/japan/tokyo/neighborhoods/harajuku/restaurants" target="_blank" rel="noopener">Fodor's</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Heiroku+Sushi+Omotesando" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Lunch · Harajuku</div><div class="nm">Sakuratei</div><div class="tags"><span class="tag">¥¥</span><span class="tag">Walk-in</span></div><p>Make-your-own okonomiyaki on a hotplate at the table. Fun for a group, at 3-20-1 Jingumae, a few minutes from Takeshita Street.</p><div class="pesc"><b>Pescatarian:</b> seafood and vegetable okonomiyaki, with vegetarian and vegan options listed. The house sakurayaki has squid.</div><div class="links"><a href="https://www.fodors.com/world/asia/japan/tokyo/neighborhoods/harajuku/restaurants" target="_blank" rel="noopener">Fodor's</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Sakuratei+Harajuku" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Lunch · Omotesando</div><div class="nm">Maisen Aoyama</div><div class="tags"><span class="tag">¥¥</span><span class="tag">Bookable</span><span class="tag">Long queue at peak</span></div><p>Tokyo's famous tonkatsu (pork cutlet) house, in an old bathhouse at 4-8-5 Jingumae. A kurobuta fillet set is about ¥3,100. 11:00–22:45.</p><div class="pesc"><b>Pescatarian:</b> poor. The sources list pork only, so pick this only if the pescatarian is happy with somewhere else that day.</div><div class="links"><a href="https://trulytokyo.com/maisen/" target="_blank" rel="noopener">Truly Tokyo</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Maisen+Aoyama+Honten" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Dinner · Tokyo Station</div><div class="nm">Rokurinsha, Tokyo Ramen Street</div><div class="tags"><span class="tag">¥</span><span class="tag">No booking</span><span class="tag warn">Queue 30 min+</span></div><p>The famous tsukemen: thick noodles dipped in a concentrated broth. Buy tickets at the machine. 10:00–23:00, last order 22:30. B1F, First Avenue Tokyo Station.</p><div class="pesc"><b>Pescatarian:</b> no. The broth is pork and seafood. Every other ramen shop on the street also uses pork or chicken, so send the pescatarian next door to Soranoiro.</div><div class="links"><a href="https://tokyocheapo.com/restaurant/rokurinsha/" target="_blank" rel="noopener">Tokyo Cheapo</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Rokurinsha+Tokyo+Station" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Dinner · Tokyo Station</div><div class="nm">Soranoiro Nippon, Tokyo Ramen Street</div><div class="tags"><span class="tag">¥</span><span class="tag">No booking</span><span class="tag ok">Veg and vegan</span></div><p>Vegetable-broth "veggie soba" and vegan ramen, on the same corridor as Rokurinsha. 09:00–23:00, last order 22:30.</p><div class="pesc"><b>Pescatarian:</b> yes, the veggie and vegan bowls. The plain shio ramen comes with chicken, so avoid that one.</div><div class="links"><a href="https://tokyocheapo.com/restaurant/soranoiro-nippon/" target="_blank" rel="noopener">Tokyo Cheapo</a> <a href="https://www.timeout.com/tokyo/restaurants/soranoiro-nippon-tokyo-station" target="_blank" rel="noopener">Time Out</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Soranoiro+Nippon+Tokyo+Station" target="_blank" rel="noopener">Map</a></div></div>
+  </div>
+  <div class="dayfoot" style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn alt" href="https://claude.ai/artifact/PAoude5TuGayKEUn1W3Wuj" target="_blank" rel="noopener">Full Sunday page, with map and step-by-step trains</a></div>
+</section>
+
+<!-- MONDAY -->
+<section class="day" id="mon">
+  <div class="dayhead">
+    <div class="eyebrow">Day 2 · Monday 14 December</div>
+    <h2>Tsukiji, the river boat, Asakusa, then Shibuya Sky at sunset</h2>
+  </div>
+  <section class="mapcard" aria-label="Route map, mon"><svg viewBox="0 0 880 700" role="img" aria-labelledby="maptitle2">
+  <title id="maptitle2">Route map for Monday: Iidabashi to Tsukiji, boat to Asakusa, Ginza line to Shibuya, home via Yoyogi</title>
+  <rect x="0" y="0" width="880" height="700" fill="var(--land)"/>
+  <ellipse cx="640" cy="730" rx="280" ry="80" fill="var(--water)"/>
+  <path d="M830 0 L810 80 L790 170 L770 260 L750 360 L730 450 L690 540 L640 620" fill="none" stroke="var(--water)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="lbl sm" x="790" y="300" transform="rotate(-76 790 300)">Sumida River</text>
+  <ellipse cx="190" cy="430" rx="75" ry="70" fill="var(--park)"/>
+  <text class="lbl sm" x="190" y="375" text-anchor="middle">Yoyogi Park</text>
+  <ellipse cx="300" cy="360" rx="45" ry="45" fill="var(--park)"/>
+  <text class="lbl sm" x="300" y="360" text-anchor="middle">Imperial</text>
+  <text class="lbl sm" x="300" y="374" text-anchor="middle">Palace</text>
+  <path d="M300 110 L360 240 L560 470" stroke="var(--oedo)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M560 470 L490 500" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M490 500 L480 560 L500 610" stroke="var(--yuri)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M500 610 L600 620 L660 540 L705 450 L728 360 L748 260 L768 170 L780 130" stroke="var(--boat)" stroke-width="5" stroke-dasharray="12 5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M780 130 L700 130" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M700 130 L560 130" stroke="var(--rail)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M560 130 L520 220 L430 420 L300 560 L100 560" stroke="var(--rail)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 560 L150 470 L100 560" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 560 L100 110" stroke="var(--yamanote)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 110 L300 110" stroke="var(--sobu)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g><rect x="372" y="218" width="83" height="24" rx="7" fill="var(--surface)" stroke="var(--oedo)" stroke-width="2.5"/><text x="413" y="230" text-anchor="middle" dominant-baseline="central" class="ll">Oedo line</text></g>
+  <g><rect x="382" y="568" width="90" height="24" rx="7" fill="var(--surface)" stroke="var(--yuri)" stroke-width="2.5"/><text x="427" y="580" text-anchor="middle" dominant-baseline="central" class="ll">Yurikamome</text></g>
+  <g><rect x="564" y="318" width="148" height="24" rx="7" fill="var(--surface)" stroke="var(--boat)" stroke-width="2.5"/><text x="638" y="330" text-anchor="middle" dominant-baseline="central" class="ll">River boat, 40 min</text></g>
+  <g><rect x="470" y="288" width="169" height="24" rx="7" fill="var(--surface)" stroke="var(--rail)" stroke-width="2.5"/><text x="555" y="300" text-anchor="middle" dominant-baseline="central" class="ll">Ginza line, no change</text></g>
+  <g><rect x="108" y="288" width="97" height="24" rx="7" fill="var(--surface)" stroke="var(--yamanote)" stroke-width="2.5"/><text x="157" y="300" text-anchor="middle" dominant-baseline="central" class="ll">JR Yamanote</text></g>
+  <g><rect x="126" y="98" width="148" height="24" rx="7" fill="var(--surface)" stroke="var(--sobu)" stroke-width="2.5"/><text x="200" y="110" text-anchor="middle" dominant-baseline="central" class="ll">JR Chuo-Sobu local</text></g>
+  <circle cx="300" cy="110" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="314" y="124" text-anchor="start" dominant-baseline="central">Iidabashi</text>
+  <text class="sc" x="314" y="139" text-anchor="start" dominant-baseline="central">E06 · JB16</text>
+  <circle cx="560" cy="470" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="574" y="448" text-anchor="start" dominant-baseline="central">Tsukijishijo</text>
+  <text class="sc" x="574" y="463" text-anchor="start" dominant-baseline="central">E18</text>
+  <circle cx="490" cy="500" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="476" y="508" text-anchor="end" dominant-baseline="central">Shiodome</text>
+  <text class="sc" x="476" y="523" text-anchor="end" dominant-baseline="central">U02</text>
+  <circle cx="500" cy="610" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="486" y="626" text-anchor="end" dominant-baseline="central">Hinode</text>
+  <text class="sc" x="486" y="641" text-anchor="end" dominant-baseline="central">U04 · pier 3 min</text>
+  <circle cx="700" cy="130" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="700" y="154" text-anchor="middle" dominant-baseline="central">Asakusa</text>
+  <text class="sc" x="700" y="169" text-anchor="middle" dominant-baseline="central">G19</text>
+  <circle cx="560" cy="130" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="560" y="100" text-anchor="middle" dominant-baseline="central">Ueno-hirokoji</text>
+  <text class="sc" x="560" y="115" text-anchor="middle" dominant-baseline="central">G15</text>
+  <circle cx="100" cy="560" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="86" y="552" text-anchor="end" dominant-baseline="central">Shibuya</text>
+  <text class="sc" x="86" y="567" text-anchor="end" dominant-baseline="central">G01 · JY20</text>
+  <circle cx="100" cy="110" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="114" y="80" text-anchor="start" dominant-baseline="central">Yoyogi</text>
+  <text class="sc" x="114" y="95" text-anchor="start" dominant-baseline="central">JY18 → JB11</text>
+  <rect x="287" y="37" width="26" height="26" rx="6" fill="var(--ai)"/><text x="300" y="51" text-anchor="middle" dominant-baseline="central" font-family="var(--display)" font-weight="900" font-size="14" fill="var(--surface)">H</text>
+  <text class="st" x="320" y="48" text-anchor="start" dominant-baseline="central">Hotel Metropolitan Edmont</text>
+  <text class="sc" x="320" y="64" text-anchor="start" dominant-baseline="central">Start and finish</text>
+  <circle cx="590" cy="490" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="600" y="479" width="60" height="22" rx="11" fill="var(--ai)"/><text x="630" y="490" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 1</text>
+  <text class="st" x="666" y="490" dominant-baseline="central">Tsukiji Outer Market</text>
+  <text class="sc" x="666" y="505" dominant-baseline="central">09:00 · breakfast</text>
+  <rect x="550" y="644" width="60" height="22" rx="11" fill="var(--ai)"/><text x="580" y="655" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 2</text>
+  <text class="st" x="616" y="655" dominant-baseline="central">Boat from Hinode Pier</text>
+  <text class="sc" x="616" y="670" dominant-baseline="central">11:00</text>
+  <circle cx="730" cy="75" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="593" y="64" width="60" height="22" rx="11" fill="var(--ai)"/><text x="623" y="75" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 3</text>
+  <text class="st" x="659" y="75" dominant-baseline="central">Senso-ji</text>
+  <text class="sc" x="659" y="90" dominant-baseline="central">11:45</text>
+  <circle cx="660" cy="170" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="630" y="181" width="60" height="22" rx="11" fill="var(--ai)"/><text x="660" y="192" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 4</text>
+  <text class="st" x="660" y="216" text-anchor="middle" dominant-baseline="central">Daikokuya lunch</text>
+  <text class="sc" x="660" y="232" text-anchor="middle" dominant-baseline="central">13:00</text>
+  <rect x="342" y="154" width="60" height="22" rx="11" fill="var(--surface)" stroke-dasharray="4 3" stroke="var(--ai)" stroke-width="1.5"/><text x="371" y="165" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--ai)">Step 5</text>
+  <text class="st" x="407" y="165" dominant-baseline="central">Ameyoko, optional</text>
+  <circle cx="150" cy="470" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="160" y="459" width="60" height="22" rx="11" fill="var(--ai)"/><text x="190" y="470" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 8</text>
+  <text class="st" x="226" y="470" dominant-baseline="central">Blue Cave</text>
+  <text class="sc" x="226" y="485" dominant-baseline="central">18:00</text>
+  <rect x="120" y="589" width="60" height="22" rx="11" fill="var(--warn-bg)" stroke="var(--warn-line)" stroke-width="1.5"/><text x="150" y="600" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--warn-fg)">Step 6</text>
+  <text class="st" x="186" y="600" dominant-baseline="central">Shibuya Sky · not booked</text>
+  <rect x="120" y="617" width="60" height="22" rx="11" fill="var(--ai)"/><text x="150" y="628" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 7</text>
+  <text class="st" x="186" y="628" dominant-baseline="central">Crossing</text>
+  <rect x="120" y="645" width="60" height="22" rx="11" fill="var(--ai)"/><text x="150" y="656" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 9</text>
+  <text class="st" x="186" y="656" dominant-baseline="central">Nonbei Yokocho</text>
+  <text class="sc" x="16" y="688" text-anchor="start" dominant-baseline="central">Schematic, not to scale. River course approximate.</text>
+</svg><div class="mapfoot"><span>Lines are drawn in their own colours and named on the map. Station numbers match the platform signs. Step numbers match the list below. On a phone, swipe the map sideways.</span></div></section>
+  <ol class="mini">
+    <li class="go"><div class="t">08:30</div><div class="lns"><span class="ln" style="--c:var(--oedo)">E</span><span>Oedo line <span class="code">Iidabashi E06</span> to <span class="code">Tsukijishijo E18</span>, numbers counting up, no change. About 25 minutes.</span></div></li>
+    <li class="s"><div class="t">09:00</div><div class="w"><b>Tsukiji Outer Market, breakfast</b><p>Graze stall to stall. Cash. Public hours 09:00–14:00. Closed Sundays and Wednesdays, but Monday is fine. <a href="https://www.tsukiji.or.jp/english/calendar/" target="_blank" rel="noopener">Official</a> · <a href="https://www.tripadvisor.com/Attraction_Review-g14129610-d1373675-Reviews-Tsukiji_Jogai_Market-Tsukiji_Chuo_Tokyo_Tokyo_Prefecture_Kanto.html" target="_blank" rel="noopener">TripAdvisor</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Tsukiji+Outer+Market+Tokyo" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="go"><div class="t">10:25</div><div class="lns"><span class="ln walk">walk</span><span>About 12 minutes to Shiodome</span><span class="ln" style="--c:var(--yuri)">U</span><span>Yurikamome <span class="code">Shiodome U02</span> to <span class="code">Hinode U04</span>, then 3 minutes to the pier.</span></div></li>
+    <li class="s"><div class="t">11:00</div><div class="w"><b>River boat, Hinode Pier to Asakusa</b><p>About 40 minutes up the Sumida. ¥1,000 each. The next boat is the 11:35 Hotaluna (¥1,400). <a href="https://www.suijobus.co.jp/en/price/" target="_blank" rel="noopener">Timetable</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Hinode+Pier+Tokyo" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">11:45</div><div class="w"><b>Senso-ji and Nakamise-dori</b><p>Tokyo's oldest temple and its snack street. Free. <a href="https://www.senso-ji.jp/english/" target="_blank" rel="noopener">Official</a> · <a href="https://www.tripadvisor.com/Attraction_Review-g14134311-d320447-Reviews-Senso_ji_Temple-Asakusa_Taito_Tokyo_Tokyo_Prefecture_Kanto.html" target="_blank" rel="noopener">TripAdvisor</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Senso-ji+Asakusa+Tokyo" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">12:45</div><div class="w"><b>Join the Daikokuya queue</b><p>Lunch at 13:00 once you're in. The queue runs 30 to 45 minutes, so start queuing at 12:45 or go to the annex. See below.</p></div></li>
+    <li class="go"><div class="t">14:00</div><div class="lns"><span class="ln" style="--c:var(--rail)">G</span><span>Ginza line <span class="code">Asakusa G19</span> to <span class="code">Ueno-hirokoji G15</span> for the optional hour at Ameyoko, or stay on all the way to <span class="code">Shibuya G01</span>.</span></div></li>
+    <li class="s"><div class="t">14:15</div><div class="w"><b>Ameyoko, Ueno</b> <span class="tag">Optional</span><p>The market street under the railway. <a href="https://www.google.com/maps/search/?api=1&amp;query=Ameyoko+Ueno+Tokyo" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="go"><div class="t">15:15</div><div class="lns"><span class="ln" style="--c:var(--rail)">G</span><span>Ginza line to the end at <span class="code">Shibuya G01</span>, about 25 minutes. Scramble Square is above the station.</span></div></li>
+    <li class="s"><div class="t">16:00</div><div class="w"><b>Shibuya Sky</b> <span class="tag warn">Not booked</span><p>Rooftop at sunset, about 16:30. No bags on the roof, so use the floor 46 lockers. Bring your passports. <a href="https://www.shibuya-scramble-square.com/sky/" target="_blank" rel="noopener">Official</a> · <a href="https://www.tripadvisor.com/Attraction_Review-g1066456-d19274143-Reviews-Shibuya_Sky-Shibuya_Tokyo_Tokyo_Prefecture_Kanto.html" target="_blank" rel="noopener">TripAdvisor</a></p></div></li>
+    <li class="s"><div class="t">17:30</div><div class="w"><b>Shibuya Crossing, then the Blue Cave</b><p>The scramble, then about 15 minutes' walk up to Ao no Dokutsu, blue lights on the trees running 11–27 Dec, 17:00–22:00, free. <a href="https://shibuya-aonodokutsu.jp/" target="_blank" rel="noopener">Blue Cave</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Shibuya+Scramble+Crossing" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">19:00</div><div class="w"><b>Dinner in Shibuya</b><p>See below.</p></div></li>
+    <li class="go"><div class="t">Home</div><div class="lns"><span class="ln" style="--c:var(--yamanote)">JY</span><span><span class="code">Shibuya JY20</span> to <span class="code">Yoyogi JY18</span></span><span class="ln" style="--c:var(--sobu)">JB</span><span>Chuo-Sobu local to <span class="code">Iidabashi JB16</span>. About 25 minutes.</span></div></li>
+  </ol>
+
+  <h3 class="eat-h">Where to eat on Monday</h3>
+  <div class="eat">
+    <div class="card"><div class="meal">Breakfast · Tsukiji</div><div class="nm">Tsukiji Yamachou or Shouro: tamagoyaki</div><div class="tags"><span class="tag">¥</span><span class="tag">Short queue</span><span class="tag">Cash</span></div><p>Sweet rolled omelette on a stick, or Shouro's tamagoyaki sandwich (about ¥400). Eat it by the stall, because walking while eating isn't allowed.</p><div class="pesc"><b>Pescatarian:</b> yes, it's egg.</div><div class="links"><a href="https://www.gotokyo.org/en/story/guide/tsukijioutermarket/index.html" target="_blank" rel="noopener">GO TOKYO guide</a> <a href="https://www.timeout.com/tokyo/restaurants/top-15-tsukiji-street-snacks" target="_blank" rel="noopener">Time Out snacks</a></div></div>
+    <div class="card"><div class="meal">Breakfast · Tsukiji</div><div class="nm">Tsukiji Koromo Sushi or Sushi Sei</div><div class="tags"><span class="tag">¥¥</span><span class="tag">Walk-in</span><span class="tag">Cash likely</span></div><p>Sit down for proper morning sushi. Koromo does seafood bowls (kaisendon) from ¥1,650 and morning nigiri sets from ¥1,540, 08:30–12:00. Sushi Sei has an 11-piece omakase for ¥3,850.</p><div class="pesc"><b>Pescatarian:</b> ideal. Everything is fish, egg or veg.</div><div class="links"><a href="https://www.timeout.com/tokyo/restaurants/breakfast-at-tsukiji" target="_blank" rel="noopener">Time Out breakfast list</a></div></div>
+    <div class="card"><div class="meal">Breakfast · Tsukiji</div><div class="nm">Grilled scallops, onigiri and tuna bowls</div><div class="tags"><span class="tag">¥</span><span class="tag">Cash</span></div><p>Kakigoya grilled scallops (¥600 each) and oysters. Onigiri-ya Marutoyo rice balls from ¥275, filled with tuna, mackerel, clams or octopus. Tekkaya Hiei tuna bowls on the 3rd floor of Uogashi Shokudo open at 10:00.</p><div class="pesc"><b>Pescatarian:</b> all fine. Skip Kitsuneya's horumon-don, which is offal.</div><div class="links"><a href="https://www.timeout.com/tokyo/restaurants/top-15-tsukiji-street-snacks" target="_blank" rel="noopener">Time Out snacks</a></div></div>
+    <div class="card"><div class="meal">Lunch · Asakusa</div><div class="nm">Daikokuya Tempura, main shop</div><div class="tags"><span class="tag">¥¥</span><span class="tag">No booking</span><span class="tag warn">Queue 30–45 min</span><span class="tag warn">Cash only</span></div><p>Tendon since 1887: tempura over rice in a dark, sweet soy sauce, fried in sesame oil. 11:00–20:00 daily. 1-38-10 Asakusa, 4 minutes from Asakusa exit 1. Recent reviews report up to an hour at dinner, so join the line by 12:45.</p><div class="pesc"><b>Pescatarian:</b> the whole menu works. Ebi tendon C has four prawns (¥2,700). Tendon A (¥2,300) has a prawn, mixed seafood and vegetable kakiage, and kisu (whiting). Tendon B (¥2,500) has two prawns and kakiage. Or get the tempura on a plate (¥2,450–2,700). The sauce likely has fish stock, which is fine for a pescatarian.</div><div class="links"><a href="https://www.gltjp.com/en/directory/item/10627" target="_blank" rel="noopener">GLTJP</a> <a href="https://danielfooddiary.com/2025/04/07/daikokuyatempura/" target="_blank" rel="noopener">Menu and photos</a> <a href="https://www.tripadvisor.com/Restaurant_Review-g14134311-d1690560-Reviews-Daikokuya_Tempura-Asakusa_Taito_Tokyo_Tokyo_Prefecture_Kanto.html" target="_blank" rel="noopener">TripAdvisor</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Daikokuya+Tempura+Asakusa" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Lunch backup · Asakusa</div><div class="nm">Daikokuya annex (Bekkan)</div><div class="tags"><span class="tag">¥¥</span><span class="tag">Shorter queue</span><span class="tag warn">Cash, probably</span></div><p>The same restaurant's second shop, a street over at 1-31-11 Asakusa, with set menus. Visitors suggest it when the main shop's line is long. One visitor reports about ¥2,100–2,550 and 11:00–19:00, which I couldn't confirm.</p><div class="pesc"><b>Pescatarian:</b> same tendon and tempura as the main shop.</div><div class="links"><a href="https://mapstr.com/place/88dLdt8gw0g" target="_blank" rel="noopener">Mapstr</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Daikokuya+Tempura+Bekkan+Asakusa" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Dinner · Shibuya</div><div class="nm">Nonbei Yokocho</div><div class="tags"><span class="tag">¥¥</span><span class="tag">Walk-in</span><span class="tag">Seat charge common</span></div><p>Two lanes of about 39 tiny bars. Split into pairs if a bar is small. Typically 18:00 to midnight. 1-25 Shibuya.</p><div class="pesc"><b>Pescatarian:</b> hit and miss, since many are yakitori bars. Look for one grilling fish or serving oden. Ask "sakana wa arimasu ka?" (do you have fish?).</div><div class="links"><a href="https://www.tripadvisor.com/Attraction_Review-g1066456-d15872248-Reviews-Shibuya_Nonbei_Yokocho-Shibuya_Tokyo_Tokyo_Prefecture_Kanto.html" target="_blank" rel="noopener">TripAdvisor</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Nonbei+Yokocho+Shibuya" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Dinner · Shibuya</div><div class="nm">Uobei Shibuya Dogenzaka</div><div class="tags"><span class="tag">¥</span><span class="tag">Walk-in</span><span class="tag">Queue at peak</span></div><p>"Bullet train" sushi: order on a touch screen and it shoots out on a track. About ¥110 a plate. 11:00–23:00. 2-29-11 Dogenzaka.</p><div class="pesc"><b>Pescatarian:</b> excellent. Most of the menu is fish.</div><div class="links"><a href="https://www.timeout.com/tokyo/restaurants/uobei" target="_blank" rel="noopener">Time Out</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Uobei+Shibuya+Dogenzaka" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Dinner · Shibuya</div><div class="nm">Kaitensushi Ginza Onodera Musuko</div><div class="tags"><span class="tag">¥¥–¥¥¥</span><span class="tag">No booking</span><span class="tag">23 seats</span></div><p>High-end sushi at counter prices. You order from the chefs rather than a belt. B1F Kusumoto Bldg, 1-3-3 Dogenzaka. Listed at 11:00–22:30, but check.</p><div class="pesc"><b>Pescatarian:</b> excellent. Try the Shibuya Scramble Roll (seasonal seafood and uni).</div><div class="links"><a href="https://www.timeout.com/tokyo/restaurants/kaitensushi-ginza-onodera-musuko-shibuya" target="_blank" rel="noopener">Time Out</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Kaitensushi+Ginza+Onodera+Musuko+Shibuya" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Dinner · Shibuya</div><div class="nm">Uogashi Nihon-ichi, Dogenzaka</div><div class="tags"><span class="tag">¥</span><span class="tag">Walk-in</span><span class="tag">Standing bar</span></div><p>Stand-up sushi bar, quick and cheap, with an English menu. Mon–Fri 11:00–23:00. 2-9-1 Dogenzaka.</p><div class="pesc"><b>Pescatarian:</b> excellent.</div><div class="links"><a href="https://www.timeout.com/tokyo/restaurants/uogashi-nihon-ichi-shibuya-dogenzaka" target="_blank" rel="noopener">Time Out</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Uogashi+Nihonichi+Shibuya+Dogenzaka" target="_blank" rel="noopener">Map</a></div></div>
+  </div>
+  <div class="dayfoot" style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn alt" href="https://claude.ai/artifact/1Bs8U3vizUyz3d17xjbeoQ" target="_blank" rel="noopener">Full Monday page, with map and step-by-step trains</a></div>
+</section>
+
+<!-- TUESDAY -->
+<section class="day" id="tue">
+  <div class="dayhead">
+    <div class="eyebrow">Day 3 · Tuesday 15 December</div>
+    <h2>Ginza shopping, the Imperial Palace gardens, an early night</h2>
+  </div>
+  <section class="mapcard" aria-label="Route map, tue"><svg viewBox="0 0 920 600" role="img" aria-labelledby="maptitle3">
+  <title id="maptitle3">Route map for Tuesday: Iidabashi to Ginza, the Imperial Palace East Gardens, back to Iidabashi and Kagurazaka</title>
+  <rect x="0" y="0" width="920" height="600" fill="var(--land)"/>
+  <ellipse cx="320" cy="340" rx="110" ry="120" fill="var(--park)"/>
+  <text class="lbl sm" x="300" y="400" text-anchor="middle">Imperial Palace</text>
+  <ellipse cx="440" cy="230" rx="55" ry="40" fill="var(--park)"/>
+  <path d="M680 320 L680 540" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M200 110 L170 250 L230 470 L480 470 L560 320 L680 320" stroke="var(--yurakucho)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M650 410 L610 290 L540 200" stroke="var(--marunouchi)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M540 200 L470 230 L400 160" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400 160 L300 120 L200 110" stroke="var(--tozai)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200 110 L110 75" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M680 320 L680 525" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M680 390 L650 410" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="sc" x="690" y="565" text-anchor="start" dominant-baseline="central">Chuo-dori, Ginza</text>
+  <g><rect x="41" y="318" width="119" height="24" rx="7" fill="var(--surface)" stroke="var(--yurakucho)" stroke-width="2.5"/><text x="101" y="330" text-anchor="middle" dominant-baseline="central" class="ll">Yurakucho line</text></g>
+  <g><rect x="600" y="226" width="126" height="24" rx="7" fill="var(--surface)" stroke="var(--marunouchi)" stroke-width="2.5"/><text x="663" y="238" text-anchor="middle" dominant-baseline="central" class="ll">Marunouchi line</text></g>
+  <g><rect x="255" y="108" width="90" height="24" rx="7" fill="var(--surface)" stroke="var(--tozai)" stroke-width="2.5"/><text x="300" y="120" text-anchor="middle" dominant-baseline="central" class="ll">Tozai line</text></g>
+  <circle cx="200" cy="110" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="188" y="134" text-anchor="end" dominant-baseline="central">Iidabashi</text>
+  <text class="sc" x="188" y="149" text-anchor="end" dominant-baseline="central">Y13 · T06</text>
+  <circle cx="680" cy="320" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="680" y="290" text-anchor="middle" dominant-baseline="central">Ginza-itchome</text>
+  <text class="sc" x="680" y="305" text-anchor="middle" dominant-baseline="central">Y19</text>
+  <circle cx="650" cy="410" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="636" y="410" text-anchor="end" dominant-baseline="central">Ginza</text>
+  <text class="sc" x="636" y="425" text-anchor="end" dominant-baseline="central">M16</text>
+  <circle cx="610" cy="290" r="6" fill="var(--surface)" stroke="var(--fg)" stroke-width="2.5"/>
+  <text class="sn" x="598" y="290" text-anchor="end" dominant-baseline="central">Tokyo</text>
+  <text class="sc" x="598" y="305" text-anchor="end" dominant-baseline="central">M17</text>
+  <circle cx="540" cy="200" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="554" y="186" text-anchor="start" dominant-baseline="central">Otemachi</text>
+  <text class="sc" x="554" y="201" text-anchor="start" dominant-baseline="central">M18</text>
+  <circle cx="400" cy="160" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="414" y="150" text-anchor="start" dominant-baseline="central">Takebashi</text>
+  <text class="sc" x="414" y="165" text-anchor="start" dominant-baseline="central">T08</text>
+  <rect x="187" y="42" width="26" height="26" rx="6" fill="var(--ai)"/><text x="200" y="56" text-anchor="middle" dominant-baseline="central" font-family="var(--display)" font-weight="900" font-size="14" fill="var(--surface)">H</text>
+  <text class="st" x="220" y="53" text-anchor="start" dominant-baseline="central">Hotel Metropolitan Edmont</text>
+  <text class="sc" x="220" y="69" text-anchor="start" dominant-baseline="central">Step 7 · back 16:15</text>
+  <circle cx="680" cy="345" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="690" y="334" width="60" height="22" rx="11" fill="var(--ai)"/><text x="720" y="345" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 1</text>
+  <text class="st" x="756" y="345" dominant-baseline="central">Itoya</text>
+  <text class="sc" x="756" y="360" dominant-baseline="central">10:00</text>
+  <circle cx="680" cy="390" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="690" y="379" width="60" height="22" rx="11" fill="var(--ai)"/><text x="720" y="390" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 2</text>
+  <text class="st" x="756" y="390" dominant-baseline="central">Wako · Grand Seiko</text>
+  <text class="sc" x="756" y="405" dominant-baseline="central">11:00</text>
+  <circle cx="680" cy="435" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="690" y="424" width="60" height="22" rx="11" fill="var(--ai)"/><text x="720" y="435" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 5</text>
+  <text class="st" x="756" y="435" dominant-baseline="central">Mitsukoshi</text>
+  <text class="sc" x="756" y="450" dominant-baseline="central">13:35 · food hall</text>
+  <circle cx="680" cy="480" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="690" y="469" width="60" height="22" rx="11" fill="var(--ai)"/><text x="720" y="480" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 3</text>
+  <text class="st" x="756" y="480" dominant-baseline="central">Uniqlo · Ginza Six</text>
+  <text class="sc" x="756" y="495" dominant-baseline="central">11:50</text>
+  <circle cx="680" cy="525" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="690" y="514" width="60" height="22" rx="11" fill="var(--ai)"/><text x="720" y="525" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 4</text>
+  <text class="st" x="756" y="525" dominant-baseline="central">Lunch</text>
+  <text class="sc" x="756" y="540" dominant-baseline="central">12:35</text>
+  <circle cx="470" cy="230" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="440" y="241" width="60" height="22" rx="11" fill="var(--ai)"/><text x="470" y="252" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 6</text>
+  <text class="st" x="470" y="276" text-anchor="middle" dominant-baseline="central">East Gardens</text>
+  <text class="sc" x="470" y="292" text-anchor="middle" dominant-baseline="central">14:20 · in at Ote-mon</text>
+  <circle cx="110" cy="75" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="80" y="42" width="60" height="22" rx="11" fill="var(--ai)"/><text x="110" y="53" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 8</text>
+  <text class="st" x="110" y="31" text-anchor="middle" dominant-baseline="central">Kagurazaka</text>
+  <text class="sc" x="110" y="15" text-anchor="middle" dominant-baseline="central">18:30 dinner</text>
+  <text class="sc" x="16" y="588" text-anchor="start" dominant-baseline="central">Schematic, not to scale. The shops on Chuo-dori are a few minutes apart.</text>
+</svg><div class="mapfoot"><span>Lines are drawn in their own colours and named on the map. Station numbers match the platform signs. Step numbers match the list below. On a phone, swipe the map sideways.</span></div></section>
+  <ol class="mini">
+    <li class="go"><div class="t">09:40</div><div class="lns"><span class="ln" style="--c:var(--yurakucho)">Y</span><span>Yurakucho line <span class="code">Iidabashi Y13</span> to <span class="code">Ginza-itchome Y19</span>, 6 stops, about 10 minutes.</span></div></li>
+    <li class="s"><div class="t">10:00</div><div class="w"><b>Itoya</b><p>Twelve floors of stationery. Good for presents. 2-7-15 Ginza. <a href="https://www.ito-ya.co.jp/" target="_blank" rel="noopener">Official</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=G.Itoya+Ginza" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">11:00</div><div class="w"><b>Wako and Seiko House, plus Grand Seiko</b><p>The clock tower building, 11:00–19:00. Watches on 1F, and Grand Seiko on 2F (or Namiki-dori, so check which). <a href="https://www.seiko.co.jp/en/seiko_house_ginza/access/" target="_blank" rel="noopener">Seiko House</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Wako+Ginza" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">11:50</div><div class="w"><b>Uniqlo Ginza and Ginza Six</b><p>Twelve floors of Uniqlo, 11:00–21:00. Ginza Six shops 10:30–20:30. <a href="https://www.timeout.com/tokyo/shopping/uniqlo-ginza" target="_blank" rel="noopener">Time Out</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Uniqlo+Ginza" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">12:35</div><div class="w"><b>Lunch in Ginza</b><p>See below.</p></div></li>
+    <li class="s"><div class="t">13:35</div><div class="w"><b>Mitsukoshi food hall (or Matsuya)</b><p>Boxed sweets, teas and Kit Kats as edible presents. Keep them sealed for the tax refund. <a href="https://cp.mistore.jp/global/en/ginza/topic/news032.html" target="_blank" rel="noopener">Mitsukoshi</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Ginza+Mitsukoshi" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="go"><div class="t">14:05</div><div class="lns"><span class="ln" style="--c:var(--marunouchi)">M</span><span>Marunouchi line <span class="code">Ginza M16</span> to <span class="code">Otemachi M18</span>, 2 stops, then 5 minutes to the Ote-mon gate.</span></div></li>
+    <li class="s"><div class="t">14:20</div><div class="w"><b>Imperial Palace East Gardens</b><p>Edo Castle's walls, gardens and keep base. Free. 09:00–16:00, last entry 15:30. Closed Mondays and Fridays, so Tuesday is open. <a href="https://www.kikuyou.or.jp/higashigyoen/en.html" target="_blank" rel="noopener">Official</a> · <a href="https://www.tripadvisor.com/--d320625.html" target="_blank" rel="noopener">TripAdvisor</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Otemon+Gate+Imperial+Palace+East+Gardens" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="go"><div class="t">15:45</div><div class="lns"><span class="ln" style="--c:var(--tozai)">T</span><span>Out of Hirakawa-mon to <span class="code">Takebashi T08</span>, then Tozai line 2 stops to <span class="code">Iidabashi T06</span>.</span></div></li>
+    <li class="s"><div class="t">16:15</div><div class="w"><b>Hotel: confirm the 05:30 taxi, start packing</b><p>Keep your shopping and receipts where you can reach them at the airport.</p></div></li>
+    <li class="s"><div class="t">18:30</div><div class="w"><b>Last dinner in Kagurazaka</b><p>Five minutes' walk from the hotel. See below.</p></div></li>
+    <li class="s"><div class="t">20:30</div><div class="w"><b>Pack and sleep</b><p>Alarm 05:00.</p></div></li>
+  </ol>
+
+  <h3 class="eat-h">Where to eat on Tuesday</h3>
+  <div class="eat">
+    <div class="card"><div class="meal">Breakfast · Iidabashi</div><div class="nm">Konbini breakfast</div><div class="tags"><span class="tag">¥</span><span class="tag">No queue</span></div><p>A 7-Eleven or Lawson egg sandwich (tamago sando), onigiri and hot coffee. About ¥500, and genuinely good.</p><div class="pesc"><b>Pescatarian:</b> egg sandwich, and salmon, tuna-mayo or kombu onigiri.</div></div>
+    <div class="card"><div class="meal">Lunch · Ginza</div><div class="nm">Sushi no Midori, Ginza</div><div class="tags"><span class="tag">¥¥</span><span class="tag">Walk-in</span><span class="tag warn">Queue</span></div><p>Much-loved good-value sushi, with lunch from about ¥2,000. 11:00–22:00. It's at the Shimbashi end of Ginza, 5 minutes from Shimbashi exit 5. Expect to queue at noon.</p><div class="pesc"><b>Pescatarian:</b> ideal. Everything is fish or seafood.</div><div class="links"><a href="https://jw-webmagazine.com/tips/ginza-restaurant-guide-vol-5-sushi-no-midori-bc3f08c23675/" target="_blank" rel="noopener">JW guide</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Sushi+no+Midori+Ginza" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Lunch · Ginza</div><div class="nm">Beer Hall Lion, Ginza 7-chome</div><div class="tags"><span class="tag">¥¥</span><span class="tag">Walk-in</span></div><p>Japan's oldest beer hall, with a 1930s mosaic interior. Draft beer, fried chicken and pretzels. A few minutes from Uniqlo.</p><div class="pesc"><b>Pescatarian:</b> the menu is mainly meat. Check the menu for fish or seafood dishes. There are pretzels and salads too.</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Beer+Hall+Lion+Ginza+7-chome" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Lunch · Ginza</div><div class="nm">Ginza Six 13F restaurants</div><div class="tags"><span class="tag">¥¥–¥¥¥</span><span class="tag">Some bookable</span></div><p>A floor of restaurants above the mall, 11:00–23:00, and dry if it's raining. 6-10-1 Ginza.</p><div class="pesc"><b>Pescatarian:</b> lots of choice, including sushi, tempura and soba.</div><div class="links"><a href="https://www.ginza.jp/en/?p=12686" target="_blank" rel="noopener">Ginza Six</a></div></div>
+    <div class="card"><div class="meal">Dinner · Kagurazaka</div><div class="nm">An izakaya on the slope</div><div class="tags"><span class="tag">¥¥–¥¥¥</span><span class="tag">Walk-in</span></div><p>Order in rounds and share. ¥3,000–5,000 a head with drinks. Walk up Kagurazaka-dori and into the stone-paved side lanes off it.</p><div class="pesc"><b>Pescatarian:</b> sashimi platter (sashimi moriawase), grilled fish, agedashi tofu, edamame, tamagoyaki.</div><div class="links"><a href="https://tabelog.com/en/tokyo/A1309/A130905/rstLst/" target="_blank" rel="noopener">Tabelog: Kagurazaka</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=izakaya+Kagurazaka" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Dinner · Kagurazaka</div><div class="nm">Stagione pizzeria</div><div class="tags"><span class="tag">¥¥¥</span><span class="tag">Bookable online</span></div><p>Neapolitan pizza and more than 100 wines. About ¥7,000 a head at dinner. Open daily, dinner 17:30–23:30 on weekdays. 5F Claire Kagurazaka 3, 3-1 Kagurazaka.</p><div class="pesc"><b>Pescatarian:</b> margherita, marinara and seafood pizzas.</div><div class="links"><a href="https://savorjapan.com/contents/discover-oishii-japan/5-hidden-restaurants-around-chic-town-kagurazaka-tokyo" target="_blank" rel="noopener">SAVOR JAPAN</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Stagione+Kagurazaka" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Dinner · Kagurazaka, splurge</div><div class="nm">Sushiya Hajime</div><div class="tags"><span class="tag">¥¥¥¥</span><span class="tag warn">Book ahead</span><span class="tag">8 seats</span></div><p>Edomae sushi omakase at an 8-seat counter in Honda Yokocho. About ¥23,000 a head. Dinner 17:00–22:00, closed Sundays, so Tuesday works.</p><div class="pesc"><b>Pescatarian:</b> ideal, but tell them when booking in case a course has meat.</div><div class="links"><a href="https://savorjapan.com/contents/discover-oishii-japan/5-hidden-restaurants-around-chic-town-kagurazaka-tokyo" target="_blank" rel="noopener">SAVOR JAPAN</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Sushiya+Hajime+Kagurazaka" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Dinner · Kagurazaka, warming</div><div class="nm">Shabu-shabu, sukiyaki or tonkatsu</div><div class="tags"><span class="tag">¥¥–¥¥¥</span><span class="tag">Walk-in</span></div><p>Your food guide's other two moods: thin beef cooked at the table (¥5,000–8,000), or a quick tonkatsu (¥1,500–2,500).</p><div class="pesc"><b>Pescatarian:</b> poor. Both are meat. Pick the izakaya or the pizzeria instead.</div></div>
+  </div>
+  <div class="dayfoot" style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn alt" href="https://claude.ai/artifact/PxihKJT9w7a8ScZAMyHikW" target="_blank" rel="noopener">Full Tuesday page, with map and step-by-step trains</a></div>
+</section>
+
+<!-- WEDNESDAY -->
+<section class="day" id="wed">
+  <div class="dayhead">
+    <div class="eyebrow">Day 4 · Wednesday 16 December</div>
+    <h2>Out to Sydney</h2>
+  </div>
+  <ol class="mini">
+    <li class="s"><div class="t">05:00</div><div class="w"><b>Alarm</b><p>Passports, Australian eVisitor grants, and the bag of shopping and receipts on top.</p></div></li>
+    <li class="s"><div class="t">05:30</div><div class="w"><b>Jumbo taxi from the Edmont</b><p>About 35–45 minutes on empty roads. Fixed fare about ¥18,200 including the early-morning premium. Backup: first trains from about 05:00, Oedo line from <span class="code">Iidabashi E06</span> to <span class="code">Daimon E20</span>, then the Asakusa and Keikyu lines straight through to Haneda.</p></div></li>
+    <li class="s"><div class="t">06:10</div><div class="w"><b>Terminal 3: tax refund first</b><p>Use a customs terminal or Visit Japan Web in the departure lobby before check-in. Have every item on each receipt with you, unused.</p></div></li>
+    <li class="s"><div class="t">06:25</div><div class="w"><b>ANA check-in opens</b><p>Cut-off 07:35.</p></div></li>
+    <li class="s"><div class="t">08:35</div><div class="w"><b>NH889 to Sydney</b><p>Lands 20:15.</p></div></li>
+  </ol>
+  <h3 class="eat-h">Breakfast at Haneda</h3>
+  <div class="eat">
+    <div class="card"><div class="meal">After security · T3 3F</div><div class="nm">7-Eleven, departure gate store</div><div class="tags"><span class="tag">¥</span><span class="tag">24 hours</span><span class="tag">Cards and IC</span></div><p>The easiest option on a tight morning. Onigiri, sandwiches, bento and coffee once you're through security.</p><div class="pesc"><b>Pescatarian:</b> egg sandwich, salmon or tuna onigiri.</div><div class="links"><a href="https://tokyo-haneda.com/en/shop_and_dine/detail/tenant_00572.html" target="_blank" rel="noopener">Haneda listing</a></div></div>
+    <div class="card"><div class="meal">Before security · T3 3F</div><div class="nm">Tailwind breakfast buffet</div><div class="tags"><span class="tag">¥¥</span><span class="tag">From 06:00</span><span class="tag">No cash</span></div><p>A sit-down buffet from 06:00, about ¥2,000. Only if check-in and the tax refund go quickly.</p><div class="pesc"><b>Pescatarian:</b> buffet, so take your pick. The menu isn't listed.</div><div class="links"><a href="https://tokyo-haneda.com/en/shop_and_dine/detail/tenant_00061.html" target="_blank" rel="noopener">Haneda listing</a></div></div>
+  </div>
+</section>
+
+<section class="day" id="notes">
+  <div class="dayhead"><div class="eyebrow">Food notes</div><h2>Eating as a pescatarian in Tokyo</h2></div>
+  <div class="notes">
+    <div class="note"><b>Dashi is everywhere.</b> Japanese stock is usually made from bonito (fish), so it's fine for a pescatarian. The thing to watch is ramen: almost every broth uses pork or chicken. On this trip the safe ramen is Soranoiro's veggie bowl on Sunday.</div>
+    <div class="note"><b>Useful phrases:</b> "Niku nashi de" (without meat). "Sakana wa daijoubu desu" (fish is fine). "Kore wa niku ga haitte imasu ka?" (does this have meat in it?).</div>
+    <div class="note"><b>Cash and queues.</b> Daikokuya and most Tsukiji stalls are cash only, so draw yen on Sunday. Queues in Japan move fast and walk-ins are normal. Only the Kagurazaka sushi counter really needs booking. Don't tip.</div>
+  </div>
+</section>
+
+</div></div>
+<div class="panel-tab" id="australia" hidden><div class="wrap"><header>
+  <div class="eyebrow">Sydney and NSW · Wednesday 16 to Tuesday 29 December 2026</div>
+  <h1>Australia: the road trip, then Christmas</h1>
+  <p class="lede">Four adults. Pymble (family) is home base. The hire car runs 17–23 Dec, then it's trains and family lifts, with a list of Sydney ideas to choose from together. The route is <b>mountains first</b>: Katoomba, then the Hunter, then Shoal Bay.</p>
+</header>
+
+<nav class="daynav" aria-label="Days">
+  <a href="#au-nights">Where you sleep</a>
+  <a href="#au-d16">Wed 16</a><a href="#au-d17">Thu 17–Fri 18</a><a href="#au-d19">Sat 19</a><a href="#au-d20">Sun 20–Mon 21</a><a href="#au-d22">Tue 22–Wed 23</a>
+  <a href="#au-sydney">Sydney: things to do</a><a href="#au-d29">Tue 29</a>
+
+</nav>
+
+<!-- NIGHTS -->
+<section style="display:grid;gap:12px" id="au-nights" aria-label="Nights">
+  <h2>Where you sleep</h2>
+  <div class="nights">
+    <div class="night"><span class="eyebrow">Wed 16</span><b>Pymble</b><span>Family</span></div>
+    <div class="night"><span class="eyebrow">Thu 17</span><b>Metropole Katoomba</b><span>17–19 Dec</span></div>
+    <div class="night"><span class="eyebrow">Fri 18</span><b>Metropole Katoomba</b><span>Second night</span></div>
+    <div class="night"><span class="eyebrow">Sat 19</span><b>Hunter Valley Motel</b><span>Cessnock. Limo 13:15, 3 tastings</span></div>
+    <div class="night"><span class="eyebrow">Sun 20</span><b>Ramada Shoal Bay</b><span>3 studios, on the beach</span></div>
+    <div class="night"><span class="eyebrow">Mon 21</span><b>Ramada Shoal Bay</b><span>Second night</span></div>
+    <div class="night gap"><span class="eyebrow">Tue 22</span><b>Pymble</b><span>Family</span></div>
+    <div class="night"><span class="eyebrow">Wed 23 → Tue 29</span><b>Pymble</b><span>Christmas with family. Car back 11:00 on the 23rd</span></div>
+  </div>
+
+</section>
+
+<!-- STILL TO BOOK -->
+<!-- WED 16 -->
+<section class="day" id="au-d16">
+  <div class="dayhead"><div class="eyebrow">Wednesday 16 December</div><h2>Land in Sydney</h2></div>
+  <ol class="mini">
+    <li class="s"><div class="t">20:15</div><div class="w"><b>NH889 lands at Sydney T1</b><p>Allow about an hour for immigration and biosecurity. <b>Declare all food</b>, including any snacks from Japan. Have the eVisitor grants to hand.</p></div></li>
+    <li class="go"><div class="t">21:15</div><div class="lns"><span class="car">CAR</span><span>To Pymble, about 40 minutes at night. Family lift, or a pre-booked maxi cab.</span> <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Sydney+Airport+T1&amp;destination=Pymble+NSW" target="_blank" rel="noopener">Route</a></div></li>
+    <li class="s"><div class="t">22:15</div><div class="w"><b>Pymble</b><p>Sydney is only 2 hours ahead of Tokyo, so jet lag is mild this time. Repack tonight: one bag each for the road. The rest stays in Pymble.</p></div></li>
+  </ol>
+</section>
+
+<!-- THU 17 / FRI 18 -->
+<section class="day road" id="au-d17">
+  <div class="dayhead"><div class="eyebrow">Thursday 17 and Friday 18 December</div><h2>Pick up the car, then two nights in the Blue Mountains</h2></div>
+  <ol class="mini">
+    <li class="go"><div class="t">10:30</div><div class="lns"><span class="car">CAR</span><span>Pymble to Castle Hill, about 25 minutes (20 km). Family lift, or a taxi.</span> <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Pymble+NSW&amp;destination=Hertz+Castle+Hill+Downtown" target="_blank" rel="noopener">Route</a></div></li>
+    <li class="s"><div class="t">11:00</div><div class="w"><b>Collect the car: Hertz Castle Hill Downtown</b><p>Unit 2/8 Gladstone Road, Castle Hill. <a href="tel:+61288415000">02 8841 5000</a>. Open weekdays 08:00–17:00. Mazda CX-5 class SUV, paid at the counter. Bring driving licences and the main driver's credit card. Return it full of fuel. <a href="https://www.hertz.com.au/p/hire-a-car/australia/new-south-wales/castle-hill/castle-hill-downtown" target="_blank" rel="noopener">Branch page</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Hertz+Castle+Hill+Downtown+Gladstone+Road" target="_blank" rel="noopener">Map</a></p></div></li>
+  </ol>
+
+  <ol class="mini">
+        <li class="go"><div class="t">11:40</div><div class="lns"><span class="car">CAR</span><span>Castle Hill to Katoomba, about 1h15 (85 km) via the M7, M4 and Great Western Highway.</span> <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Castle+Hill+NSW&amp;destination=Metropole+Katoomba" target="_blank" rel="noopener">Route</a></div></li>
+        <li class="s"><div class="t">Thu</div><div class="w"><b>Metropole Katoomba</b><p>11–15 Gang Gang Street. Check in from 14:00, out by 10:00 on Sat 19. 3 double rooms. <a href="https://uk.hotels.com/ho346838/metropole-katoomba-megalong-valley-australia" target="_blank" rel="noopener">Hotel listing</a> · <a href="https://www.tripadvisor.com/Search?q=Metropole%20Katoomba" target="_blank" rel="noopener">TripAdvisor</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Metropole+Katoomba+Gang+Gang+Street" target="_blank" rel="noopener">Map</a></p></div></li>
+        <li class="s"><div class="t">Thu pm</div><div class="w"><b>Echo Point and the Three Sisters</b><p>5 minutes from the hotel. Walk the short Three Sisters track down to Honeymoon Bridge. Come back for the evening light, since sunset is around 19:50. <a href="https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/echo-point-lookout-three-sisters" target="_blank" rel="noopener">NSW Parks</a> · <a href="https://www.tripadvisor.com/--d1672637.html" target="_blank" rel="noopener">TripAdvisor</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Echo+Point+Lookout+Katoomba" target="_blank" rel="noopener">Map</a></p></div></li>
+        <li class="s"><div class="t">Fri am</div><div class="w"><b>Scenic World</b><p>The steep Railway down into the Jamison Valley, the boardwalk through the rainforest, then the Cableway back up and the glass-floored Skyway. Go early, before the coaches. <a href="https://www.scenicworld.com.au/" target="_blank" rel="noopener">Official</a> · <a href="https://www.timeout.com/sydney/travel/scenic-world" target="_blank" rel="noopener">Time Out</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Scenic+World+Katoomba" target="_blank" rel="noopener">Map</a></p></div></li>
+        <li class="s"><div class="t">Fri pm</div><div class="w"><b>Leura for lunch, then Govetts Leap at Blackheath</b><p>Leura is 5 minutes away, and the prettiest of the villages. Govetts Leap, 15 minutes north, is the most dramatic lookout in the mountains. Then dinner in Blackheath. <a href="https://www.tripadvisor.com/258380" target="_blank" rel="noopener">TripAdvisor: Blue Mountains</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Govetts+Leap+Lookout+Blackheath" target="_blank" rel="noopener">Map</a></p></div></li>
+      </ol>
+
+  <h3 class="eat-h">Where to eat</h3>
+  <div class="eat">
+    <div class="card"><div class="meal">Dinner · Blackheath</div><div class="nm">Ates</div><div class="tags"><span class="tag">$$$</span><span class="tag warn">Book ahead</span></div><p>Everything cooked over a wood fire, in an old bakery. The mountains' best-known dinner. 15 minutes from Katoomba, so one person stays sober to drive.</p><div class="pesc"><b>Pescatarian:</b> fish and vegetables from the fire are usual. Tell them when you book.</div><div class="links"><a href="https://www.opentable.com.au/r/ates-blackheath" target="_blank" rel="noopener">OpenTable</a> <a href="https://www.timeout.com/sydney/restaurants/ates" target="_blank" rel="noopener">Time Out</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Ates+Blackheath" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Lunch or dinner · Katoomba and Leura</div><div class="nm">The mountains' best list</div><div class="tags"><span class="tag">$–$$$</span></div><p>Use these lists for something walkable from the Metropole on the first night. Note that Leura Garage, from the old notes, has <b>closed</b>.</p><div class="pesc"><b>Pescatarian:</b> easy. Cafés here lean vegetarian.</div><div class="links"><a href="https://www.timeout.com/sydney/restaurants/the-best-restaurants-and-cafes-in-the-blue-mountains" target="_blank" rel="noopener">Time Out</a> <a href="https://www.visitnsw.com/articles/best-restaurants-and-cafes-in-the-blue-mountains" target="_blank" rel="noopener">Visit NSW</a></div></div>
+    </div>
+</section>
+
+<!-- SAT 19 -->
+<section class="day road" id="au-d19">
+  <div class="dayhead"><div class="eyebrow">Saturday 19 December</div><h2>The Hunter Valley and the wine tour</h2></div>
+  <ol class="mini">
+        <li class="go"><div class="t">09:30</div><div class="lns"><span class="car">CAR</span><span>Check out by 10:00. Katoomba to Cessnock, about 2h45 (215 km) via the M4, M7 and M1. Arrive around 12:30.</span> <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Katoomba+NSW&amp;destination=30+Allandale+Road+Cessnock+NSW" target="_blank" rel="noopener">Route</a></div></li>
+        <li class="s"><div class="t">or 08:30</div><div class="w"><b>The scenic way: the Putty Road</b><p>Bells Line of Road through Bilpin, then the Putty Road to the Hunter. About 3h30 with a stop. Fill up before you start, because fuel is sparse.</p></div></li>
+      </ol>
+  <ol class="mini">
+    <li class="s"><div class="t">12:30</div><div class="w"><b>Hunter Valley Motel, Cessnock</b><p>30 Allandale Road. Check-in starts at 14:00, but the limo collects you at 13:15. Ask for an early check-in, or leave the bags in the car. Out by 10:00 on Sun 20. 3 Deluxe Queen rooms. <a href="https://au.hotels.com/ho671707008/hunter-valley-motel-cessnock-australia/" target="_blank" rel="noopener">Hotel listing</a> · <a href="https://www.tripadvisor.com/Search?q=Hunter%20Valley%20Motel%20Cessnock" target="_blank" rel="noopener">TripAdvisor</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Hunter+Valley+Motel+30+Allandale+Road+Cessnock" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">12:30</div><div class="w"><b>Sandwiches in Cessnock</b><p>Quick lunch before the tour: Grice's Bakery Cafe, or Bakers Delight Cessnock as a fallback. Both should have cheese or salad rolls for the pescatarian. Saturday hours not confirmed online.</p></div></li>
+    <li class="s"><div class="t">13:15</div><div class="w"><b>Limo pickup, Newcastle Limousines</b><p>Executive sedan for 4, from the motel, 4 hours, back about 17:15. Office <a href="tel:+61249566447">(02) 4956 6447</a>. Waiting time is charged after 15 minutes.</p></div></li>
+    <li class="s"><div class="t">13:45</div><div class="w"><b>Tyrrell's, Tyrrell's Experience</b> <span class="tag">Booked</span><p>1838 Broke Road, Pokolbin. 4 tasters. About 45 min. <a href="tel:+61249937000">(02) 4993 7000</a>. Free cancellation until 48 hours before. They hold the slot for 20 min. Enclosed shoes needed; don't walk in the vines. <a href="https://www.google.com/maps/search/?api=1&amp;query=Tyrrells+Wines+1838+Broke+Road+Pokolbin" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">15:00</div><div class="w"><b>Brokenwood, TASTE</b> <span class="tag">Booked</span><p>401–427 McDonalds Road, Pokolbin, about 10 min from Tyrrell's. 4 guests. 45 min, starts on the hour, so be on time. <a href="tel:+61249987559">(02) 4998 7559</a>. <a href="https://www.google.com/maps/search/?api=1&amp;query=Brokenwood+Wines+401+McDonalds+Rd+Pokolbin" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">16:00</div><div class="w"><b>Mount Pleasant, Discovery tasting</b> <span class="tag">Booked</span><p>401 Marrowbone Road, Pokolbin, about 10 min from Brokenwood and on the way back. 4 guests. 45 min. <a href="tel:+61249987505">(02) 4998 7505</a>. Can be cancelled up to 1 hour before. <a href="https://www.google.com/maps/search/?api=1&amp;query=Mount+Pleasant+Wines+401+Marrowbone+Rd+Pokolbin" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">17:15</div><div class="w"><b>Back at the motel</b><p>About 15 min from Mount Pleasant.</p></div></li>
+    <li class="s"><div class="t">19:00</div><div class="w"><b>Dinner in Pokolbin</b><p>Nobody should drive after the tastings. Either ask Newcastle Limousines to drop you at dinner instead (A$95 an hour after the first 3), or book a Cessnock taxi well ahead.</p></div></li>
+    <li class="s"><div class="t">21:00</div><div class="w"><b>Hunter Valley Gardens Christmas Lights</b> <span class="tag">Optional</span><p>A huge Christmas lights show, 10 minutes from the motel. It only works on the 19th if you have a lift, for the same reason. Check the 2026 dates and tickets. <a href="https://www.huntervalleygardens.com.au/events/christmas-lights-spectacular/" target="_blank" rel="noopener">Official</a> · <a href="https://www.timeout.com/sydney/things-to-do/hunter-valley-gardens-christmas-lights-spectacular" target="_blank" rel="noopener">Time Out</a></p></div></li>
+  </ol>
+  <h3 class="eat-h">Where to eat</h3>
+  <div class="eat">
+    <div class="card"><div class="meal">Dinner · Pokolbin</div><div class="nm">Twine, at Wynwood Estate</div><div class="tags"><span class="tag">$$$</span><span class="tag warn">Book ahead</span></div><p>Vineyard restaurant about 15 minutes from the motel. Check its Saturday hours when you book.</p><div class="pesc"><b>Pescatarian:</b> ask for the fish and vegetarian options when you book.</div><div class="links"><a href="https://www.visitnsw.com/destinations/hunter/hunter-valley/pokolbin/food-and-drink/twine-restaurant-0" target="_blank" rel="noopener">Visit NSW</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Twine+Restaurant+Wynwood+Estate+Pokolbin" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Dinner · Pokolbin, splurge</div><div class="nm">Muse, at Hungerford Hill</div><div class="tags"><span class="tag">$$$$</span><span class="tag warn">Book ahead</span></div><p>The Hunter's top fine-dining room, with a set menu. Check its opening days.</p><div class="pesc"><b>Pescatarian:</b> they can usually adapt the menu. Say so when you book.</div><div class="links"><a href="https://visitnsw.com/destinations/hunter/hunter-valley/pokolbin/food-and-drink/muse-restaurant" target="_blank" rel="noopener">Visit NSW</a> <a href="https://timeout.com/sydney/restaurants/muse-restaurant" target="_blank" rel="noopener">Time Out</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Muse+Restaurant+Hungerford+Hill+Pokolbin" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Lunch before the tour</div><div class="nm">Something quick in Cessnock</div><div class="tags"><span class="tag">$</span></div><p>About 45 minutes before the 13:15 pickup, so grab rolls in town: Grice's Bakery Cafe, or Bakers Delight Cessnock as a fallback. Check Saturday hours on the day.</p><div class="pesc"><b>Pescatarian:</b> easy at any café.</div><div class="links"><a href="https://www.australiantraveller.com/nsw/hunter-valley/the-definitive-list-of-the-best-places-to-eat-and-drink-in-the-hunter-valley/" target="_blank" rel="noopener">Australian Traveller</a></div></div>
+  </div>
+</section>
+
+<!-- SUN 20 / MON 21 -->
+<section class="day road" id="au-d20">
+  <div class="dayhead"><div class="eyebrow">Sunday 20 and Monday 21 December</div><h2>Two nights at Shoal Bay</h2></div>
+    <ol class="mini">
+    <li class="s"><div class="t">Sun am</div><div class="w"><b>A slow Hunter morning</b><p>Check out by 10:00. Visit one cellar door to buy, not taste, or see Hunter Valley Gardens by day.</p></div></li>
+    <li class="go"><div class="t">12:30</div><div class="lns"><span class="car">CAR</span><span>Cessnock to Shoal Bay, about 1h15 (95 km).</span> <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Cessnock+NSW&amp;destination=Ramada+Resort+by+Wyndham+Shoal+Bay" target="_blank" rel="noopener">Route</a></div></li>
+    <li class="s"><div class="t">14:00</div><div class="w"><b>Ramada Resort by Wyndham Shoal Bay</b><p>35–45 Shoal Bay Road, on the beachfront. Check in from 14:00, out by 10:00 on Tue 22. 3 standard studios. <a href="https://www.wyndhamhotels.com/ramada/shoal-bay-australia/ramada-resort-shoal-bay/overview" target="_blank" rel="noopener">Hotel website</a> · <a href="https://www.tripadvisor.com/Search?q=Ramada%20Resort%20Shoal%20Bay" target="_blank" rel="noopener">TripAdvisor</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Ramada+Resort+by+Wyndham+Shoal+Bay" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">Sun pm</div><div class="w"><b>Shoal Bay beach</b><p>Calm water right in front of the hotel. Dinner at the Country Club, 2 minutes' walk.</p></div></li>
+    <li class="s"><div class="t">Mon 07:00</div><div class="w"><b>Tomaree Head summit walk</b><p>The trailhead is at the end of Shoal Bay, walkable from the hotel. 2.2 km return, steep steps, 1½–2 hours. No shade, so take water. <a href="https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/tomaree-head-summit-walk" target="_blank" rel="noopener">NSW Parks</a> · <a href="https://www.tripadvisor.com/--d2302239.html" target="_blank" rel="noopener">TripAdvisor</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Tomaree+Head+Summit+Walk" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">Mon 10:30</div><div class="w"><b>Stockton Bight dunes, Anna Bay</b> <span class="tag warn">Book</span><p>The biggest moving coastal dunes in the southern hemisphere. Take a 4WD tour with sandboarding. <b>Never drive the hire car onto sand.</b> About 20 minutes from Shoal Bay. <a href="https://www.portstephens.org.au/see-and-do/the-dunes/4wd-sand-dune-tours" target="_blank" rel="noopener">Tours</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Stockton+Beach+Anna+Bay" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">Mon 15:00</div><div class="w"><b>Dolphin cruise from Nelson Bay</b> <span class="tag warn">Book</span><p>The bay has a resident bottlenose dolphin population. Imagine and Moonshadow both run from the marina. <a href="https://www.visitnsw.com/things-to-do/tours/imagine-cruises/dolphin-watch-and-sail-cruise" target="_blank" rel="noopener">Imagine</a> · <a href="https://www.visitnsw.com/nz/things-to-do/tours/moonshadow-tqc-cruises/2-hour-splash-and-slide-dolphin-cruise" target="_blank" rel="noopener">Moonshadow</a></p></div></li>
+  </ol>
+  <div class="note bad"><b>Fingal Spit:</b> don't walk the sand spit out to Fingal Island. It floods quickly with strong currents, and people have died crossing it. Fingal Bay beach itself is lovely and safe.</div>
+  <h3 class="eat-h">Where to eat</h3>
+  <div class="eat">
+    <div class="card"><div class="meal">Dinner · Shoal Bay</div><div class="nm">Shoal Bay Country Club</div><div class="tags"><span class="tag">$$</span><span class="tag">Walk from the hotel</span></div><p>Big casual pub-bistro across the road from the beach, with a view of the bay. Good for a family evening.</p><div class="pesc"><b>Pescatarian:</b> fish and chips, prawns, salads.</div><div class="links"><a href="https://www.visitnsw.com/destinations/north-coast/port-stephens-area/shoal-bay/food-and-drink/shoal-bay-country-club" target="_blank" rel="noopener">Visit NSW</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Shoal+Bay+Country+Club" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Dinner · Nelson Bay</div><div class="nm">Little Beach Boathouse</div><div class="tags"><span class="tag">$$$</span></div><p>The nicer night out, 5 minutes' drive away.</p><div class="pesc"><b>Pescatarian:</b> seafood-led menu.</div><div class="links"><a href="https://www.visitnsw.com/destinations/north-coast/port-stephens-area/nelson-bay/food-and-drink/little-beach-boathouse-restaurant-and-bar" target="_blank" rel="noopener">Visit NSW</a></div></div>
+    <div class="card"><div class="meal">Anywhere · Port Stephens</div><div class="nm">The local list</div><div class="tags"><span class="tag">$–$$$</span></div><p>Visit NSW's picks for Port Stephens, plus TripAdvisor's top 10.</p><div class="pesc"><b>Pescatarian:</b> this is oyster country.</div><div class="links"><a href="https://www.visitnsw.com/articles/best-restaurants-and-cafes-in-port-stephens" target="_blank" rel="noopener">Visit NSW</a> <a href="https://www.tripadvisor.co.nz/Restaurants-g529017-Port_Stephens_Greater_Newcastle_New_South_Wales.html" target="_blank" rel="noopener">TripAdvisor</a></div></div>
+  </div>
+</section>
+
+<!-- TUE 22 / WED 23 -->
+<section class="day road" id="au-d22">
+  <div class="dayhead"><div class="eyebrow">Tuesday 22 and Wednesday 23 December</div><h2>Home to Pymble, car back</h2></div>
+  <ol class="mini">
+    <li class="go"><div class="t">Tue 10:00</div><div class="lns"><span class="car">CAR</span><span>Check out. Shoal Bay to Pymble, about 2h30 (210 km) on the M1. Stop for a swim at Fingal Bay first if you like.</span> <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Shoal+Bay+NSW&amp;destination=Pymble+NSW" target="_blank" rel="noopener">Route</a></div></li>
+    <li class="s"><div class="t">Tue pm</div><div class="w"><b>Pymble</b><p>Back to family for the night.</p></div></li>
+    <li class="go"><div class="t">Wed 10:20</div><div class="lns"><span class="car">CAR</span><span>Fill up, then Pymble to Castle Hill, about 25 minutes.</span> <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Pymble+NSW&amp;destination=Hertz+Castle+Hill+Downtown" target="_blank" rel="noopener">Route</a></div></li>
+    <li class="s"><div class="t">Wed 11:00</div><div class="w"><b>Return the car at Hertz Castle Hill</b><p>Someone from the family needs to follow you to bring you back, or take a taxi. The family finish work today.</p></div></li>
+  </ol>
+</section>
+
+<!-- SYDNEY: FIXED DATES + IDEAS -->
+<section class="day" id="au-sydney">
+  <div class="dayhead"><div class="eyebrow">Wednesday 23 to Monday 28 December</div><h2>Christmas and Sydney: pick and choose with the family</h2></div>
+  <p style="margin:0;max-width:70ch">There's no day-by-day plan from here. Below are the few fixed dates, then a list of things to choose from. Each one has a rough time and cost, and a flag if it's tied to a date or needs booking.</p>
+  <div class="nights">
+    <div class="night"><span class="eyebrow">Wed 23 · 11:00</span><b>Car back to Hertz</b><span>Castle Hill. The family finish work today</span></div>
+    <div class="night"><span class="eyebrow">Thu 24</span><b>Christmas Eve</b><span>Fish market at dawn, cathedral lights after dark</span></div>
+    <div class="night"><span class="eyebrow">Fri 25</span><b>Christmas Day</b><span>With the family in Pymble. Trains run a Sunday timetable</span></div>
+    <div class="night"><span class="eyebrow">Sat 26 · 13:00</span><b>Sydney to Hobart start</b><span>On the harbour. Be in place by noon</span></div>
+    <div class="night"><span class="eyebrow">Tue 29 · 21:45</span><b>Flight home</b><span>Leave Pymble by about 17:45</span></div>
+  </div>
+  <div class="note ok"><b>Getting around:</b> Pymble is on the T1 North Shore line, 35–40 minutes to Wynyard or Central. Tap on with a contactless card or phone, and the same tap works on ferries. Change at Chatswood for the Metro.</div>
+
+  <h3 class="eat-h">Christmas and fixed-date events</h3>
+  <div class="eat">
+    <div class="card"><div class="meal">Blackwattle Bay · 23–24 Dec</div><div class="nm">Sydney Fish Market, Christmas seafood</div><div class="tags"><span class="tag warn">Fixed dates</span><span class="tag">2 hours</span><span class="tag">Pay for what you buy</span></div><p>The market moved to its new building in January 2026. It usually trades non-stop through 23–24 Dec. Go at dawn with a list and a cool bag to buy the prawns and oysters for Christmas lunch.</p><div class="links"><a href="https://sydneyfishmarket.com.au/Home/Whats-On/Events/Event/christmas" target="_blank" rel="noopener">Official</a> <a href="https://www.timeout.com/sydney/shopping/sydney-fish-market-36-hour-seafood-marathon-1" target="_blank" rel="noopener">Time Out</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Sydney+Fish+Market+Blackwattle+Bay" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">City · evenings up to Christmas</div><div class="nm">Christmas at the Cathedral</div><div class="tags"><span class="tag warn">Fixed dates</span><span class="tag">1–2 hours</span><span class="tag ok">Free</span></div><p>Light projections on St Mary's Cathedral after dark, opposite Hyde Park. Then the Martin Place tree.</p><div class="links"><a href="https://www.sydney.com/destinations/sydney/sydney-city/city-centre/events/christmas-the-cathedral" target="_blank" rel="noopener">Sydney.com</a> <a href="https://timeout.com/sydney/things-to-do/lights-of-christmas" target="_blank" rel="noopener">Time Out</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=St+Marys+Cathedral+Sydney" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Harbour · Sat 26 Dec, 13:00</div><div class="nm">Sydney to Hobart start, from a headland</div><div class="tags"><span class="tag warn">Fixed date</span><span class="tag">Half a day</span><span class="tag ok">Free</span></div><p>Georges Heights in Mosman, on your side of the harbour, looks over the fleet heading out through the Heads. Get there by noon with a picnic and water.</p><div class="links"><a href="https://transportnsw.info/events/2026/12/sydney-hobart-yacht-race-2026" target="_blank" rel="noopener">Transport NSW</a> <a href="https://www.sydney.com/destinations/sydney/sydney-city/city-centre/events/boxing-day-2026-sydney-harbour-hobart-yacht-race" target="_blank" rel="noopener">Sydney.com</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Georges+Heights+Lookout+Mosman" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Harbour · Sat 26 Dec</div><div class="nm">Sydney to Hobart start, from a boat</div><div class="tags"><span class="tag warn">Fixed date</span><span class="tag bad">Book early</span><span class="tag">$$$$</span></div><p>Spectator cruises follow the fleet down the harbour. They sell out.</p><div class="links"><a href="https://www.captaincook.com.au/whats-on/boxing-day" target="_blank" rel="noopener">Captain Cook Cruises</a></div></div>
+  </div>
+
+  <h3 class="eat-h">Harbour and city</h3>
+  <div class="eat">
+    <div class="card"><div class="meal">Bennelong Point</div><div class="nm">Sydney Opera House</div><div class="tags"><span class="tag">1 hour</span><span class="tag warn">Book the tour</span></div><p>The guided tour goes inside the halls. Walking round the outside is free.</p><div class="links"><a href="https://sydneyoperahouse.com/tours/architectural-tour" target="_blank" rel="noopener">Official tours</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Sydney+Opera+House" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Next to the Opera House</div><div class="nm">Royal Botanic Garden to Mrs Macquarie's Chair</div><div class="tags"><span class="tag">1–2 hours</span><span class="tag ok">Free</span></div><p>A walk through the garden to the point where the Opera House and the Bridge line up in one shot.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Mrs+Macquaries+Chair+Sydney" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">The Rocks</div><div class="nm">BridgeClimb</div><div class="tags"><span class="tag">About 3½ hours</span><span class="tag bad">Book ahead</span><span class="tag">$$$$</span></div><p>Up the arch of the Harbour Bridge, harnessed in. The old notes put it at about A$300 a head, but it's dearer at peak times, so check the prices page.</p><div class="links"><a href="https://www.bridgeclimb.com/climbs-prices/prices" target="_blank" rel="noopener">Prices</a> <a href="https://bridgeclimb.com/climbs-prices/compare" target="_blank" rel="noopener">Compare climbs</a></div></div>
+    <div class="card"><div class="meal">Under the Bridge</div><div class="nm">The Rocks</div><div class="tags"><span class="tag">1–2 hours</span><span class="tag ok">Free</span></div><p>Old sandstone lanes and pubs under the Bridge. Pairs well with the Opera House, or as a farewell dinner spot.</p><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Rocks+Sydney" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Mosman, by ferry</div><div class="nm">Taronga Zoo</div><div class="tags"><span class="tag">Half a day</span><span class="tag">$$$</span></div><p>Take the ferry from Circular Quay. Australian animals and harbour views. Combined zoo and ferry tickets are sold.</p><div class="links"><a href="https://experienceoz.com.au/en/sydney/attractions/taronga-zoo-combos" target="_blank" rel="noopener">Tickets</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Taronga+Zoo+Sydney" target="_blank" rel="noopener">Map</a></div></div>
+  </div>
+
+  <h3 class="eat-h">Ferries, beaches and walks</h3>
+  <div class="eat">
+    <div class="card"><div class="meal">Manly · F1 ferry, 30 min</div><div class="nm">Manly ferry and Shelly Beach</div><div class="tags"><span class="tag">Half a day</span><span class="tag">Ferry fare</span></div><p>Ride past the Opera House towards the Heads, then walk a flat 15 minutes to Shelly Beach for snorkelling. North Head if you have the energy. Fish and chips on the Corso.</p><div class="links"><a href="https://www.sydney.com/in/destinations/sydney/sydney-city/city-centre/transport/circular-quay-manly-ferry" target="_blank" rel="noopener">Sydney.com</a> <a href="https://tripadvisor.com/257487" target="_blank" rel="noopener">TripAdvisor: Manly</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Shelly+Beach+Manly" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Watsons Bay · ferry</div><div class="nm">Watsons Bay, and lunch at Doyle's</div><div class="tags"><span class="tag">Half a day</span><span class="tag">$$$</span></div><p>Ferry to the harbour's mouth, then the short clifftop walk to the Gap. Doyle's on the Beach has been serving seafood here for generations.</p><div class="pesc"><b>Pescatarian:</b> a seafood restaurant, so easy.</div><div class="links"><a href="https://www.sydney.com/articles/best-ferry-trips-in-sydney" target="_blank" rel="noopener">Ferry trips</a> <a href="https://www.sydney.com/destinations/sydney/sydney-east/watsons-bay/food-and-drink/doyles-the-beach" target="_blank" rel="noopener">Doyle's</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Doyles+on+the+Beach+Watsons+Bay" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Eastern beaches</div><div class="nm">Bondi to Coogee clifftop walk</div><div class="tags"><span class="tag">3 hours</span><span class="tag ok">Free</span></div><p>6 km past Tamarama, Bronte and Clovelly, with swims on the way. Go early, as there's little shade.</p><div class="links"><a href="https://www.sydney.com/things-to-do/nature-and-parks/walks/bondi-to-coogee-coastal-walk" target="_blank" rel="noopener">Sydney.com</a> <a href="https://www.tripadvisor.com/--d257492.html" target="_blank" rel="noopener">TripAdvisor: Coogee</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Bondi+to+Coogee+Coastal+Walk" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Northern Beaches · by car, about 50 min</div><div class="nm">Palm Beach and Barrenjoey Lighthouse</div><div class="tags"><span class="tag">Half a day</span><span class="tag ok">Free</span></div><p>A steep half-hour climb to the lighthouse for the best view on that coast, then a swim at Palm Beach. Good for a day with a family car.</p><div class="links"><a href="https://www.nationalparks.nsw.gov.au/things-to-do/historic-buildings-places/barrenjoey-lighthouse" target="_blank" rel="noopener">NSW Parks</a> <a href="https://www.timeout.com/sydney/things-to-do/barrenjoey-lighthouse" target="_blank" rel="noopener">Time Out</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Barrenjoey+Lighthouse" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Near Pymble · 20 min</div><div class="nm">Bobbin Head, Ku-ring-gai Chase</div><div class="tags"><span class="tag">2–3 hours</span><span class="tag">Park entry fee per car</span></div><p>Mangrove boardwalk, river and a picnic spot. Easy when you don't want to go into town.</p><div class="links"><a href="https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/bobbin-head" target="_blank" rel="noopener">NSW Parks</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Bobbin+Head+Ku-ring-gai+Chase" target="_blank" rel="noopener">Map</a></div></div>
+  </div>
+</section>
+
+<section class="day" id="au-d29">
+  <div class="dayhead"><div class="eyebrow">Tuesday 29 December</div><h2>Out: Sydney to Tokyo to London</h2></div>
+  <ol class="mini">
+    <li class="s"><div class="t">Day</div><div class="w"><b>Free</b><p>A last swim, a long lunch, and pack properly: 2 checked bags each.</p></div></li>
+    <li class="go"><div class="t">17:45</div><div class="lns"><span class="car">CAR</span><span>Pymble to Sydney Airport T1, about 45–60 minutes in holiday traffic. A family lift or a maxi cab.</span> <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Pymble+NSW&amp;destination=Sydney+Airport+T1" target="_blank" rel="noopener">Route</a></div></li>
+    <li class="s"><div class="t">21:45</div><div class="w"><b>NH880 to Haneda</b><p>Lands 05:20 on Wed 30. You stay airside for NH211, which leaves at 10:05 and lands at Heathrow T2 at 15:45.</p></div></li>
+  </ol>
+</section>
+
+<section class="day" id="au-notes">
+  <div class="dayhead"><div class="eyebrow">Notes</div><h2>Driving, money and food</h2></div>
+  <div class="notes">
+    <div class="note"><b>Driving:</b> your UK licences are fine. Same side of the road as home. Speed cameras are everywhere. Sydney motorways are tolled electronically, through Hertz's tag plus an admin fee. Avoid the Putty Road and the mountain roads at dusk, because of kangaroos.</div>
+    <div class="note"><b>Money:</b> card everywhere, even tap for a coffee. The Revolut card that worked for the Suica top-up works here too. Planning rate: £1 ≈ A$1.90.</div>
+    <div class="note ok"><b>Pescatarian:</b> easy all trip. NSW menus almost always have fish and vegetarian mains, and the coast is all oysters, prawns and fish and chips. Ask whether a risotto or soup uses chicken stock.</div>
+  </div>
+</section>
+
+<footer>
+  <div><b>Photos:</b> the TripAdvisor, Time Out and Visit NSW links have plenty. This page can't load pictures from other websites.</div>
+  <div>Links checked the same day against official sites, NSW National Parks, Visit NSW, Time Out, OpenTable and TripAdvisor. Drive times are typical times without traffic, and roads are busier once the school holidays start on Fri 18 Dec. Use the Route links for live times. Restaurant hours change, so check them when you book.</div>
+</footer></div></div>
+<div class="panel-tab" id="contacts" hidden><div class="sh">
+<header>
+  <div class="eyebrow">Where you sleep, and who to call</div>
+  <h1>Hotels and contacts</h1>
+</header>
+<section>
+  <h2>Tokyo, 13–16 December</h2>
+  <div class="box">
+    <h3>Hotel Metropolitan Edmont Tokyo</h3>
+    <div>3-10-8 Iidabashi, Chiyoda-ku, Tokyo 102-8130</div>
+    <div class="note-s">Show this to a taxi driver:</div>
+    <div class="jp" lang="ja">〒102-8130<br>東京都千代田区飯田橋3-10-8<br>ホテルメトロポリタン エドモント</div>
+    <div>Phone <b>+81 3-3237-1111</b> (in Japan, 03-3237-1111) · <a href="tel:+81332371111">Call</a></div>
+    <div>Check-in from 15:00, check-out 11:00. Iidabashi station (Oedo E06, Tozai T06, Yurakucho Y13, Namboku N10, JR Chuo-Sobu JB16) is a few minutes' walk.</div>
+    <div><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Metropolitan+Edmont+Tokyo" target="_blank" rel="noopener">Google Maps</a> · <a href="https://edmont.metropolitan.jp/" target="_blank" rel="noopener">Hotel website</a></div>
+  </div>
+</section>
+<section>
+  <h2>Australia, 16–29 December</h2>
+  <div class="stays">
+    <div class="box"><h3>Pymble</h3><div>Family. 16 Dec, then 22–29 Dec.</div></div>
+    <div class="box"><h3>Hertz Castle Hill Downtown</h3><div>Unit 2/8 Gladstone Road, Castle Hill. Car 17–23 Dec, 11:00 both days.</div><div>Phone <b>02 8841 5000</b></div><div><a href="https://www.google.com/maps/search/?api=1&amp;query=Hertz+Castle+Hill+Downtown+Gladstone+Road" target="_blank" rel="noopener">Google Maps</a></div></div>
+    <div class="box"><h3>Metropole Katoomba</h3><div>11–15 Gang Gang Street, Katoomba. 17–19 Dec. In from 14:00, out by 10:00.</div><div><a href="https://www.google.com/maps/search/?api=1&amp;query=Metropole+Katoomba+Gang+Gang+Street" target="_blank" rel="noopener">Google Maps</a></div></div>
+    <div class="box"><h3>Hunter Valley Motel</h3><div>30 Allandale Road, Cessnock. 19 Dec. In from 14:00, out by 10:00.</div><div><a href="https://www.google.com/maps/search/?api=1&amp;query=Hunter+Valley+Motel+30+Allandale+Road+Cessnock" target="_blank" rel="noopener">Google Maps</a></div></div>
+    <div class="box"><h3>Newcastle Limousines</h3><div>Wine tour, Sat 19 Dec, pickup at the motel.</div><div>Office <b>(02) 4956 6447</b></div></div>
+    <div class="box"><h3>Ramada Resort Shoal Bay</h3><div>35–45 Shoal Bay Road, Shoal Bay. 20–22 Dec. In from 14:00, out by 10:00.</div><div><a href="https://www.google.com/maps/search/?api=1&amp;query=Ramada+Resort+by+Wyndham+Shoal+Bay" target="_blank" rel="noopener">Google Maps</a></div></div>
+  </div>
+</section>
+<section>
+  <h2>Emergency</h2>
+  <div class="box">
+    <div><b>Japan:</b> police <b>110</b> · ambulance and fire <b>119</b> · Japan Visitor Hotline, 24 hours in English: <b>050-3816-2787</b></div>
+    <div><b>Australia:</b> police, ambulance and fire <b>000</b> (112 from a mobile also works)</div>
+    <div><b>British Embassy Tokyo:</b> <b>+81 3-5211-1100</b></div>
+    <div class="note-s">Visas and tickets are not on this site.</div>
+  </div>
+</section>
+</div></div>
+
+</main>
+
+<script>
+(function(){
+  var tabs=['tokyo','australia','contacts'];
+  var links=document.querySelectorAll('.tabs a[data-tab]');
+  function show(name){
+    tabs.forEach(function(t){var el=document.getElementById(t);if(el)el.hidden=(t!==name);});
+    links.forEach(function(a){if(a.dataset.tab===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  }
+  function route(){
+    var h=decodeURIComponent((location.hash||'').slice(1));
+    var tab=h.replace(/-tab$/,'');
+    if(tabs.indexOf(tab)>=0){show(tab);window.scrollTo(0,0);return;}
+    var el=h&&document.getElementById(h);
+    if(el){var p=el.closest('.panel-tab');if(p){show(p.id);}setTimeout(function(){el.scrollIntoView({block:'start'});},0);return;}
+    show('tokyo');
+  }
+  addEventListener('hashchange',route);route();
+  // to-do ticks, kept in this browser only
+  var KEY='trip-todo-v1',done={};
+  try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+  document.querySelectorAll('.todo input[type=checkbox]').forEach(function(cb){
+    var li=cb.closest('li');
+    if(done[cb.id]){cb.checked=true;li.classList.add('done');}
+    cb.addEventListener('change',function(){li.classList.toggle('done',cb.checked);done[cb.id]=cb.checked;try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}});
+  });
+})();
+</script>
+
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js');});}</script>
+</body>
+</html>
