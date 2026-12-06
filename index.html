@@ -1038,7 +1038,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       var url=URL.createObjectURL(new Blob([p],{type:'application/pdf'}));if(w){w.location.href=url;}else{location.href=url;}
     }).catch(function(){if(w)w.close();alert('Could not open this document. Open the site once with signal, then try again.');});});
   var form=document.getElementById('pv-form'),msg=document.getElementById('pv-msg');
-  form.addEventListener('submit',function(e){e.preventDefault();var pw=document.getElementById('pv-pass').value;if(!pw)return;
+  form.addEventListener('submit',function(e){e.preventDefault();var pw=document.getElementById('pv-pass').value.trim();if(!pw)return;
     msg.textContent='Checking…';document.getElementById('pv-go').disabled=true;
     derive(pw).then(function(k){key=k;return openIndex();}).then(function(){document.getElementById('pv-pass').value='';msg.textContent='';return kv('readwrite',function(st){return st.put(key,'key');}).catch(function(){});})
     .catch(function(){key=null;msg.textContent="That passphrase didn't work. Check capitals and spaces.";})
