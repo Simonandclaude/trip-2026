@@ -1040,7 +1040,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   var form=document.getElementById('pv-form'),msg=document.getElementById('pv-msg');
   form.addEventListener('submit',function(e){e.preventDefault();var pw=document.getElementById('pv-pass').value.trim();if(!pw)return;
     msg.textContent='Checking…';document.getElementById('pv-go').disabled=true;
-    derive(pw).then(function(k){key=k;return openIndex();}).then(function(){document.getElementById('pv-pass').value='';msg.textContent='';return kv('readwrite',function(st){return st.put(key,'key');}).catch(function(){});})
+    var ns=pw.replace(/\s+/g,''),cands=[];[pw,ns,ns.charAt(0).toUpperCase()+ns.slice(1).toLowerCase(),ns.toLowerCase(),ns.toUpperCase()].forEach(function(c){if(cands.indexOf(c)<0)cands.push(c);});
+    function tryAt(i){if(i>=cands.length)return Promise.reject(new Error('no'));return derive(cands[i]).then(function(k){key=k;return openIndex();}).catch(function(){key=null;return tryAt(i+1);});}
+    tryAt(0).then(function(){document.getElementById('pv-pass').value='';msg.textContent='';return kv('readwrite',function(st){return st.put(key,'key');}).catch(function(){});})
     .catch(function(){key=null;msg.textContent="That passphrase didn't work. Check capitals and spaces.";})
     .then(function(){document.getElementById('pv-go').disabled=false;});});
   document.getElementById('pv-out').addEventListener('click',function(){kv('readwrite',function(st){return st.delete('key');}).catch(function(){}).then(function(){location.reload();});});
