@@ -31,6 +31,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tabs a:focus-visible{outline:2px solid var(--s-accent);outline-offset:-2px}
 .brand{flex:0 0 auto;font-family:var(--s-display);font-weight:800;color:var(--s-fg);padding:14px 14px 11px 0;white-space:nowrap}
 .panel-tab{min-height:60vh}
+.esim .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:start}
+.esim figure{margin:0;display:grid;gap:6px;justify-items:center}
+.esim figure img{width:100%;max-width:340px;height:auto;border-radius:14px;border:1px solid var(--s-line);display:block}
+.esim figcaption{font-size:13px;color:var(--s-muted);text-align:center}
 /* shell pages */
 .sh{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:grid;gap:24px}
 .sh h1,.sh h2,.sh h3{font-family:var(--s-display);margin:0;text-wrap:balance}
@@ -304,6 +308,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <span class="brand">Our trip</span>
 <a href="#tokyo-tab" data-tab="tokyo">Tokyo</a>
 <a href="#australia-tab" data-tab="australia">Australia</a>
+<a href="#phone-tab" data-tab="phone">📶 Phone data</a>
 <a href="#contacts-tab" data-tab="contacts">Hotels and contacts</a>
 <a href="#private-tab" data-tab="private">🔒 Private</a>
 </div></nav>
@@ -906,6 +911,63 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </section>
 </div></div>
 
+<div class="panel-tab" id="phone" hidden><div class="sh">
+<header>
+  <div class="eyebrow">Do this on every phone</div>
+  <h1>Switching to Roamless data</h1>
+  <p class="lede">Your UK SIM (EE, shown as <b>Primary</b>) stays on for calls and texts. <b>Travel - Roamless</b> is data only. Everything is in <b>Settings › Mobile Service</b>. Top up in the Roamless app first.</p>
+</header>
+<section class="esim">
+  <h2>1. Before you fly</h2>
+  <div class="box">
+    <div><b>Tap Primary (EE). Turn Data Roaming OFF.</b> This stops EE roaming charges. Leave <b>Default Voice Line</b> on Primary.</div>
+    <div class="shots">
+      <figure><img src="img/esim-1-mobile-service.png" alt="Mobile Service screen, Default Voice Line on Primary and the Primary SIM circled" width="720" height="700" loading="lazy"><figcaption>Settings › Mobile Service</figcaption></figure>
+      <figure><img src="img/esim-2-ee-roaming-off.png" alt="EE line settings with Data Roaming circled and switched off" width="720" height="697" loading="lazy"><figcaption>Primary (EE): Data Roaming OFF</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="esim">
+  <h2>2. When you land in Tokyo</h2>
+  <div class="box">
+    <div><b>Tap Travel - Roamless. Turn On This Line ON</b>, then scroll down and turn <b>Data Roaming ON</b>.</div>
+    <div class="shots">
+      <figure><img src="img/esim-3-roamless-line-on.png" alt="Roamless line settings with Turn On This Line circled and on" width="720" height="1362" loading="lazy"><figcaption>Roamless: Turn On This Line ON</figcaption></figure>
+      <figure><img src="img/esim-4-roamless-roaming-on.png" alt="Roamless line settings with Data Roaming circled and on" width="720" height="1072" loading="lazy"><figcaption>Roamless: Data Roaming ON</figcaption></figure>
+    </div>
+  </div>
+  <div class="box">
+    <div><b>Go back to Mobile Service › Mobile Data. Tick Travel - Roamless</b> and turn <b>Allow Mobile Data Switching ON</b>.</div>
+    <div class="shots">
+      <figure><img src="img/esim-5-mobile-data-roamless.png" alt="Drawing of the Mobile Data screen with Travel - Roamless ticked and Allow Mobile Data Switching on" width="720" height="657" loading="lazy"><figcaption>Mobile Data: Roamless ticked</figcaption></figure>
+    </div>
+    <div class="note-s">Optional: Roamless › Data Mode › <b>Low Data Mode</b> stops background apps eating data.</div>
+  </div>
+  <div class="box">
+    <div><b>Check it works:</b> turn Wi-Fi off and open a web page.</div>
+    <div><b>Australia:</b> nothing to do. Roamless keeps working when you land in Sydney.</div>
+  </div>
+</section>
+<section class="esim">
+  <h2>Avoid charges abroad</h2>
+  <div class="box">
+    <div>Don't answer calls or send texts on your UK number. Receiving texts is free. Use WhatsApp or FaceTime instead.</div>
+  </div>
+</section>
+<section class="esim">
+  <h2>3. Back in the UK</h2>
+  <div class="box">
+    <div><b>Mobile Data › tick Primary.</b> Then <b>Travel - Roamless › Turn On This Line OFF.</b></div>
+  </div>
+</section>
+<section>
+  <h2>Clock</h2>
+  <div class="box">
+    <div>Leave <b>Settings › General › Date &amp; Time › Set Automatically</b> on. The phone changes itself on landing: Tokyo is 9 hours ahead of the UK, Sydney 11 hours ahead.</div>
+  </div>
+</section>
+</div></div>
+
 <div class="panel-tab" id="private" hidden><div class="sh">
 <div id="pv-lock">
 <header><div class="eyebrow">Private · family only</div><h1>🔒 Locked</h1>
@@ -972,7 +1034,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 <script>
 (function(){
-  var tabs=['tokyo','australia','contacts','private'];
+  var tabs=['tokyo','australia','contacts','phone','private'];
   var links=document.querySelectorAll('.tabs a[data-tab]');
   function show(name){
     tabs.forEach(function(t){var el=document.getElementById(t);if(el)el.hidden=(t!==name);});
