@@ -197,6 +197,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #tokyo .sc{font-family:var(--body);font-weight:500;font-size:12px;fill:var(--muted)}
 #tokyo .st{font-family:var(--display);font-weight:700;font-size:14.5px;fill:var(--fg)}
 #tokyo .sp{font-family:var(--display);font-weight:900;font-size:12.5px}
+#tokyo{--namboku:#00a199;--hibiya:#8c9aa3;--chiyoda:#00a170}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #tokyo{--namboku:#3fd6c8;--hibiya:#c3ccd2;--chiyoda:#3fd39a}}
+:root[data-theme="dark"] #tokyo{--namboku:#3fd6c8;--hibiya:#c3ccd2;--chiyoda:#3fd39a}
 @media (max-width:600px){#tokyo .mapcard{overflow-x:auto}
 #tokyo .mapcard svg{min-width:660px}}
 #tokyo .wrap{grid-template-columns:minmax(0,1fr)}
@@ -317,14 +320,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div class="panel-tab" id="tokyo"><div class="wrap"><header>
   <div class="eyebrow">Tokyo · Sunday 13 to Wednesday 16 December 2026</div>
   <h1>Tokyo in three and a half days</h1>
-  <p class="lede">The whole Tokyo leg as it stands on 28 November, from landing at Haneda on Sunday morning to the 05:30 taxi on Wednesday. Four adults, all three nights at Hotel Metropolitan Edmont, Iidabashi. Each day has its stops, the trains, and where to eat nearby. Every restaurant card says what works for a pescatarian.</p>
+  <p class="lede">The whole Tokyo leg as it stands on 10 December, from landing at Haneda on Sunday morning to the 05:30 taxi on Wednesday. Four adults, all three nights at Hotel Metropolitan Edmont, Iidabashi. Each day has its stops, the trains, and where to eat nearby. Every restaurant card says what works for a pescatarian.</p>
 </header>
 
 <nav class="daynav" aria-label="Days">
   <a href="#sat">Sat 12 · Leave home</a>
   <a href="#sun">Sun 13 · Arrival and Harajuku</a>
-  <a href="#mon">Mon 14 · East Tokyo and Shibuya</a>
-  <a href="#tue">Tue 15 · Ginza and the palace</a>
+  <a href="#mon">Mon 14 · teamLab and Shibuya</a>
+  <a href="#tue">Tue 15 · Tsukiji, palace, Ginza</a>
   <a href="#wed">Wed 16 · Out</a>
   <a href="#notes">Food notes</a>
   <a href="#knives">Knife shopping</a>
@@ -448,94 +451,74 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <section class="day" id="mon">
   <div class="dayhead">
     <div class="eyebrow">Day 2 · Monday 14 December</div>
-    <h2>Tsukiji, the river boat, Asakusa, then Shibuya Sky</h2>
+    <h2>teamLab Borderless, then Shibuya Sky</h2>
   </div>
   <section class="mapcard" aria-label="Route map, mon"><svg viewBox="0 0 880 700" role="img" aria-labelledby="maptitle2">
-  <title id="maptitle2">Route map for Monday: Iidabashi to Tsukiji, boat to Asakusa, Ginza line to Shibuya, home via Yoyogi</title>
+  <title id="maptitle2">Route map for Monday: Iidabashi to teamLab Borderless at Azabudai Hills, Hibiya line and JR to Shibuya, home via Yoyogi</title>
   <rect x="0" y="0" width="880" height="700" fill="var(--land)"/>
-  <ellipse cx="640" cy="730" rx="280" ry="80" fill="var(--water)"/>
-  <path d="M830 0 L810 80 L790 170 L770 260 L750 360 L730 450 L690 540 L640 620" fill="none" stroke="var(--water)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-  <text class="lbl sm" x="790" y="300" transform="rotate(-76 790 300)">Sumida River</text>
-  <ellipse cx="190" cy="430" rx="75" ry="70" fill="var(--park)"/>
-  <text class="lbl sm" x="190" y="375" text-anchor="middle">Yoyogi Park</text>
-  <ellipse cx="300" cy="360" rx="45" ry="45" fill="var(--park)"/>
-  <text class="lbl sm" x="300" y="360" text-anchor="middle">Imperial</text>
-  <text class="lbl sm" x="300" y="374" text-anchor="middle">Palace</text>
-  <path d="M300 110 L360 240 L560 470" stroke="var(--oedo)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M560 470 L490 500" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M490 500 L480 560 L500 610" stroke="var(--yuri)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M500 610 L600 620 L660 540 L705 450 L728 360 L748 260 L768 170 L780 130" stroke="var(--boat)" stroke-width="5" stroke-dasharray="12 5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M780 130 L700 130" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M700 130 L560 130" stroke="var(--rail)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M560 130 L520 220 L430 420 L300 560 L100 560" stroke="var(--rail)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M100 560 L150 470 L100 560" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M100 560 L100 110" stroke="var(--yamanote)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M100 110 L300 110" stroke="var(--sobu)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <g><rect x="372" y="218" width="83" height="24" rx="7" fill="var(--surface)" stroke="var(--oedo)" stroke-width="2.5"/><text x="413" y="230" text-anchor="middle" dominant-baseline="central" class="ll">Oedo line</text></g>
-  <g><rect x="382" y="568" width="90" height="24" rx="7" fill="var(--surface)" stroke="var(--yuri)" stroke-width="2.5"/><text x="427" y="580" text-anchor="middle" dominant-baseline="central" class="ll">Yurikamome</text></g>
-  <g><rect x="564" y="318" width="148" height="24" rx="7" fill="var(--surface)" stroke="var(--boat)" stroke-width="2.5"/><text x="638" y="330" text-anchor="middle" dominant-baseline="central" class="ll">River boat, 40 min</text></g>
-  <g><rect x="470" y="288" width="169" height="24" rx="7" fill="var(--surface)" stroke="var(--rail)" stroke-width="2.5"/><text x="555" y="300" text-anchor="middle" dominant-baseline="central" class="ll">Ginza line, no change</text></g>
-  <g><rect x="108" y="288" width="97" height="24" rx="7" fill="var(--surface)" stroke="var(--yamanote)" stroke-width="2.5"/><text x="157" y="300" text-anchor="middle" dominant-baseline="central" class="ll">JR Yamanote</text></g>
-  <g><rect x="126" y="98" width="148" height="24" rx="7" fill="var(--surface)" stroke="var(--sobu)" stroke-width="2.5"/><text x="200" y="110" text-anchor="middle" dominant-baseline="central" class="ll">JR Chuo-Sobu local</text></g>
-  <circle cx="300" cy="110" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
-  <text class="sn" x="314" y="124" text-anchor="start" dominant-baseline="central">Iidabashi</text>
-  <text class="sc" x="314" y="139" text-anchor="start" dominant-baseline="central">E06 · JB16</text>
+  <ellipse cx="140" cy="330" rx="75" ry="70" fill="var(--park)"/>
+  <text class="lbl sm" x="140" y="275" text-anchor="middle">Yoyogi Park</text>
+  <ellipse cx="760" cy="230" rx="70" ry="55" fill="var(--park)"/>
+  <text class="lbl sm" x="760" y="230" text-anchor="middle">Imperial</text>
+  <text class="lbl sm" x="760" y="244" text-anchor="middle">Palace</text>
+  <ellipse cx="590" cy="440" rx="40" ry="30" fill="var(--park)"/>
+  <path d="M560 110 L520 250 L520 400" stroke="var(--namboku)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M520 400 L560 470" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M560 470 L420 560" stroke="var(--hibiya)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M420 560 L200 470 L200 200" stroke="var(--yamanote)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200 470 L140 380" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200 200 L400 110 L560 110" stroke="var(--sobu)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g><rect x="532" y="288" width="184" height="24" rx="7" fill="var(--surface)" stroke="var(--namboku)" stroke-width="2.5"/><text x="624" y="300" text-anchor="middle" dominant-baseline="central" class="ll">Namboku line, no change</text></g>
+  <g><rect x="500" y="548" width="97" height="24" rx="7" fill="var(--surface)" stroke="var(--hibiya)" stroke-width="2.5"/><text x="549" y="560" text-anchor="middle" dominant-baseline="central" class="ll">Hibiya line</text></g>
+  <g><rect x="300" y="458" width="97" height="24" rx="7" fill="var(--surface)" stroke="var(--yamanote)" stroke-width="2.5"/><text x="349" y="470" text-anchor="middle" dominant-baseline="central" class="ll">JR Yamanote</text></g>
+  <g><rect x="296" y="128" width="148" height="24" rx="7" fill="var(--surface)" stroke="var(--sobu)" stroke-width="2.5"/><text x="370" y="140" text-anchor="middle" dominant-baseline="central" class="ll">JR Chuo-Sobu local</text></g>
+  <circle cx="560" cy="110" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="574" y="124" text-anchor="start" dominant-baseline="central">Iidabashi</text>
+  <text class="sc" x="574" y="139" text-anchor="start" dominant-baseline="central">N10 · JB16</text>
+  <circle cx="520" cy="400" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="506" y="400" text-anchor="end" dominant-baseline="central">Roppongi-itchome</text>
+  <text class="sc" x="506" y="415" text-anchor="end" dominant-baseline="central">N05</text>
   <circle cx="560" cy="470" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
-  <text class="sn" x="574" y="448" text-anchor="start" dominant-baseline="central">Tsukijishijo</text>
-  <text class="sc" x="574" y="463" text-anchor="start" dominant-baseline="central">E18</text>
-  <circle cx="490" cy="500" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
-  <text class="sn" x="476" y="508" text-anchor="end" dominant-baseline="central">Shiodome</text>
-  <text class="sc" x="476" y="523" text-anchor="end" dominant-baseline="central">U02</text>
-  <circle cx="500" cy="610" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
-  <text class="sn" x="486" y="626" text-anchor="end" dominant-baseline="central">Hinode</text>
-  <text class="sc" x="486" y="641" text-anchor="end" dominant-baseline="central">U04 · pier 3 min</text>
-  <circle cx="700" cy="130" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
-  <text class="sn" x="700" y="154" text-anchor="middle" dominant-baseline="central">Asakusa</text>
-  <text class="sc" x="700" y="169" text-anchor="middle" dominant-baseline="central">G19</text>
-  <circle cx="100" cy="560" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
-  <text class="sn" x="86" y="552" text-anchor="end" dominant-baseline="central">Shibuya</text>
-  <text class="sc" x="86" y="567" text-anchor="end" dominant-baseline="central">G01 · JY20</text>
-  <circle cx="100" cy="110" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
-  <text class="sn" x="114" y="80" text-anchor="start" dominant-baseline="central">Yoyogi</text>
-  <text class="sc" x="114" y="95" text-anchor="start" dominant-baseline="central">JY18 → JB11</text>
-  <rect x="287" y="37" width="26" height="26" rx="6" fill="var(--ai)"/><text x="300" y="51" text-anchor="middle" dominant-baseline="central" font-family="var(--display)" font-weight="900" font-size="14" fill="var(--surface)">H</text>
-  <text class="st" x="320" y="48" text-anchor="start" dominant-baseline="central">Hotel Metropolitan Edmont</text>
-  <text class="sc" x="320" y="64" text-anchor="start" dominant-baseline="central">Start and finish</text>
-  <circle cx="590" cy="490" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
-  <rect x="600" y="479" width="60" height="22" rx="11" fill="var(--ai)"/><text x="630" y="490" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 1</text>
-  <text class="st" x="666" y="490" dominant-baseline="central">Tsukiji Outer Market</text>
-  <text class="sc" x="666" y="505" dominant-baseline="central">08:30 · breakfast</text>
-  <rect x="550" y="644" width="60" height="22" rx="11" fill="var(--ai)"/><text x="580" y="655" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 2</text>
-  <text class="st" x="616" y="655" dominant-baseline="central">Boat from Hinode Pier</text>
-  <text class="sc" x="616" y="670" dominant-baseline="central">11:00</text>
-  <circle cx="730" cy="75" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
-  <rect x="593" y="64" width="60" height="22" rx="11" fill="var(--ai)"/><text x="623" y="75" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 3</text>
-  <text class="st" x="659" y="75" dominant-baseline="central">Senso-ji</text>
-  <text class="sc" x="659" y="90" dominant-baseline="central">11:45</text>
-  <circle cx="660" cy="170" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
-  <rect x="630" y="181" width="60" height="22" rx="11" fill="var(--ai)"/><text x="660" y="192" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 4</text>
-  <text class="st" x="660" y="216" text-anchor="middle" dominant-baseline="central">Lunch</text>
-  <text class="sc" x="660" y="232" text-anchor="middle" dominant-baseline="central">12:15 · quick</text>
-  <circle cx="150" cy="470" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
-  <rect x="160" y="459" width="60" height="22" rx="11" fill="var(--ai)"/><text x="190" y="470" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 7</text>
-  <text class="st" x="226" y="470" dominant-baseline="central">Blue Cave</text>
-  <text class="sc" x="226" y="485" dominant-baseline="central">17:00</text>
-  <rect x="120" y="589" width="60" height="22" rx="11" fill="var(--ai)"/><text x="150" y="600" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 5</text>
-  <text class="st" x="186" y="600" dominant-baseline="central">Shibuya Sky · booked 13:40</text>
-  <rect x="120" y="617" width="60" height="22" rx="11" fill="var(--ai)"/><text x="150" y="628" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 6</text>
-  <text class="st" x="186" y="628" dominant-baseline="central">Crossing</text>
-  <rect x="120" y="645" width="60" height="22" rx="11" fill="var(--ai)"/><text x="150" y="656" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 8</text>
-  <text class="st" x="186" y="656" dominant-baseline="central">Nonbei Yokocho</text>
-  <text class="sc" x="16" y="688" text-anchor="start" dominant-baseline="central">Schematic, not to scale. River course approximate.</text>
+  <text class="sn" x="546" y="480" text-anchor="end" dominant-baseline="central">Kamiyacho</text>
+  <text class="sc" x="546" y="495" text-anchor="end" dominant-baseline="central">H05</text>
+  <circle cx="420" cy="560" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="420" y="584" text-anchor="middle" dominant-baseline="central">Ebisu</text>
+  <text class="sc" x="420" y="599" text-anchor="middle" dominant-baseline="central">H02 · JY21</text>
+  <circle cx="200" cy="470" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="186" y="462" text-anchor="end" dominant-baseline="central">Shibuya</text>
+  <text class="sc" x="186" y="477" text-anchor="end" dominant-baseline="central">JY20</text>
+  <circle cx="200" cy="200" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="214" y="170" text-anchor="start" dominant-baseline="central">Yoyogi</text>
+  <text class="sc" x="214" y="185" text-anchor="start" dominant-baseline="central">JY18 → JB11</text>
+  <rect x="547" y="37" width="26" height="26" rx="6" fill="var(--ai)"/><text x="560" y="51" text-anchor="middle" dominant-baseline="central" font-family="var(--display)" font-weight="900" font-size="14" fill="var(--surface)">H</text>
+  <text class="st" x="580" y="48" text-anchor="start" dominant-baseline="central">Hotel Metropolitan Edmont</text>
+  <text class="sc" x="580" y="64" text-anchor="start" dominant-baseline="central">Start and finish</text>
+  <circle cx="600" cy="440" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="610" y="429" width="60" height="22" rx="11" fill="var(--ai)"/><text x="640" y="440" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 1</text>
+  <text class="st" x="676" y="440" dominant-baseline="central">teamLab Borderless</text>
+  <text class="sc" x="676" y="455" dominant-baseline="central">09:00 · Azabudai Hills</text>
+  <rect x="620" y="499" width="60" height="22" rx="11" fill="var(--ai)"/><text x="650" y="510" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 2</text>
+  <text class="st" x="686" y="510" dominant-baseline="central">Lunch, Azabudai Hills</text>
+  <text class="sc" x="686" y="525" dominant-baseline="central">11:30</text>
+  <circle cx="140" cy="380" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="-4" y="369" width="60" height="22" rx="11" fill="var(--ai)"/><text x="26" y="380" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 6</text>
+  <text class="st" x="61" y="380" dominant-baseline="central">Blue Cave</text>
+  <text class="sc" x="61" y="395" dominant-baseline="central">17:00</text>
+  <rect x="40" y="569" width="60" height="22" rx="11" fill="var(--ai)"/><text x="70" y="580" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 3</text>
+  <text class="st" x="106" y="580" dominant-baseline="central">Shibuya Sky · booked 13:40</text>
+  <rect x="40" y="597" width="60" height="22" rx="11" fill="var(--ai)"/><text x="70" y="608" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 4</text>
+  <text class="st" x="106" y="608" dominant-baseline="central">Crossing</text>
+  <rect x="40" y="625" width="60" height="22" rx="11" fill="var(--ai)"/><text x="70" y="636" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 5</text>
+  <text class="st" x="106" y="636" dominant-baseline="central">Uobei sushi</text>
+  <rect x="40" y="653" width="60" height="22" rx="11" fill="var(--ai)"/><text x="70" y="664" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 7</text>
+  <text class="st" x="106" y="664" dominant-baseline="central">Nonbei Yokocho</text>
+  <text class="sc" x="560" y="688" text-anchor="start" dominant-baseline="central">Schematic, not to scale.</text>
 </svg><div class="mapfoot"><span>Lines are drawn in their own colours and named on the map. Station numbers match the platform signs. Step numbers match the list below. On a phone, swipe the map sideways.</span></div></section>
   <ol class="mini">
-    <li class="go"><div class="t">08:00</div><div class="lns"><span class="ln" style="--c:var(--oedo)">E</span><span>Oedo line <span class="code">Iidabashi E06</span> to <span class="code">Tsukijishijo E18</span>, numbers counting up, no change. About 25 minutes.</span></div></li>
-    <li class="s"><div class="t">08:30</div><div class="w"><b>Tsukiji Outer Market, breakfast</b><p>Graze stall to stall. Cash. Public hours 09:00–14:00. Closed Sundays and Wednesdays, but Monday is fine. <a href="https://www.tsukiji.or.jp/english/calendar/" target="_blank" rel="noopener">Official</a> · <a href="https://www.tripadvisor.com/Attraction_Review-g14129610-d1373675-Reviews-Tsukiji_Jogai_Market-Tsukiji_Chuo_Tokyo_Tokyo_Prefecture_Kanto.html" target="_blank" rel="noopener">TripAdvisor</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Tsukiji+Outer+Market+Tokyo" target="_blank" rel="noopener">Map</a></p></div></li>
-    <li class="go"><div class="t">10:25</div><div class="lns"><span class="ln walk">walk</span><span>About 12 minutes to Shiodome</span><span class="ln" style="--c:var(--yuri)">U</span><span>Yurikamome <span class="code">Shiodome U02</span> to <span class="code">Hinode U04</span>, then 3 minutes to the pier.</span></div></li>
-    <li class="s"><div class="t">11:00</div><div class="w"><b>River boat, Hinode Pier to Asakusa</b><p>About 40 minutes up the Sumida. ¥1,000 each. The next boat is the 11:35 Hotaluna (¥1,400). <a href="https://www.suijobus.co.jp/en/price/" target="_blank" rel="noopener">Timetable</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Hinode+Pier+Tokyo" target="_blank" rel="noopener">Map</a></p></div></li>
-    <li class="s"><div class="t">11:45</div><div class="w"><b>Senso-ji and Nakamise-dori</b><p>Tokyo's oldest temple and its snack street. Free. <a href="https://www.senso-ji.jp/english/" target="_blank" rel="noopener">Official</a> · <a href="https://www.tripadvisor.com/Attraction_Review-g14134311-d320447-Reviews-Senso_ji_Temple-Asakusa_Taito_Tokyo_Tokyo_Prefecture_Kanto.html" target="_blank" rel="noopener">TripAdvisor</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Senso-ji+Asakusa+Tokyo" target="_blank" rel="noopener">Map</a></p></div></li>
-    <li class="s"><div class="t">12:15</div><div class="w"><b>Quick lunch in Asakusa</b><p>Daikokuya only if the queue is short (about 10 minutes), otherwise the annex or Nakamise snacks. Be on the train by 12:50. See below.</p></div></li>
-    <li class="go"><div class="t">12:50</div><div class="lns"><span class="ln" style="--c:var(--rail)">G</span><span>Ginza line <span class="code">Asakusa G19</span> to the end at <span class="code">Shibuya G01</span>, no change, about 30 minutes. Scramble Square is above the station; tickets on floor 14.</span></div></li>
+    <li class="go"><div class="t">08:30</div><div class="lns"><span class="ln" style="--c:var(--namboku)">N</span><span>Namboku line <span class="code">Iidabashi N10</span> to <span class="code">Roppongi-itchome N05</span>, 5 stops, no change, about 12 minutes. Then 5–10 minutes' walk to Garden Plaza B. Konbini breakfast on the way.</span></div></li>
+    <li class="s"><div class="t">09:00</div><div class="w"><b>teamLab Borderless</b> <span class="tag warn">To book</span><p>Digital art rooms that flow into each other and react as you move. Indoors, two to three hours, no time limit once in. Book the 09:00–09:30 entry: ¥5,000 (~£25) each, ¥20,000 (~£100) for four (checked 10 Dec, 10:00 already sold out). <a href="https://borderless-azabudai.ticket.teamlab.art/" target="_blank" rel="noopener">Tickets</a> · <a href="https://www.teamlab.art/e/borderless-azabudai/" target="_blank" rel="noopener">Official</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=teamLab+Borderless+Azabudai+Hills" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">11:30</div><div class="w"><b>Early lunch at Azabudai Hills</b><p>The food floor and cafés downstairs, so you stay dry. Keep it light, because Uobei is at 15:40. See below.</p></div></li>
+    <li class="go"><div class="t">12:50</div><div class="lns"><span class="ln" style="--c:var(--hibiya)">H</span><span>Hibiya line <span class="code">Kamiyacho H05</span> to <span class="code">Ebisu H02</span>, 3 stops</span><span class="ln" style="--c:var(--yamanote)">JY</span><span>JR Yamanote 1 stop to <span class="code">Shibuya JY20</span>. About 25 minutes. If it's pouring, a taxi is about 15 minutes, ¥2,000–2,500 (~£10–13). Shibuya Sky tickets are on floor 14 of Scramble Square.</span></div></li>
     <li class="s"><div class="t">13:40</div><div class="w"><b>Shibuya Sky</b> <span class="tag">Booked</span><p>13:40–13:59 entry, 4 adults. Bring all four original passports, as they're needed to get in. Late arrivals can be refused. No bags on the roof, so use the floor 46 lockers. Free cancellation until 13 Dec. <a href="https://www.shibuya-scramble-square.com/sky/" target="_blank" rel="noopener">Official</a> · <a href="https://www.tripadvisor.com/Attraction_Review-g1066456-d19274143-Reviews-Shibuya_Sky-Shibuya_Tokyo_Tokyo_Prefecture_Kanto.html" target="_blank" rel="noopener">TripAdvisor</a></p></div></li>
     <li class="s"><div class="t">15:15</div><div class="w"><b>Shibuya Crossing</b><p>Walk the scramble a couple of times, then 5 minutes up Dogenzaka past Shibuya 109. Sunset is about 16:30. <a href="https://www.google.com/maps/search/?api=1&amp;query=Shibuya+Scramble+Crossing" target="_blank" rel="noopener">Map</a></p></div></li>
     <li class="s"><div class="t">15:40</div><div class="w"><b>Late lunch: Uobei sushi</b><p>Tablet-ordered sushi on an express rail, about ¥2,000 a head, no bookings. Mid-afternoon is the quietest time to walk in. About 45 minutes, then free time until the lights. See below. <a href="https://www.google.com/maps/search/?api=1&amp;query=Uobei+Shibuya+Dogenzaka" target="_blank" rel="noopener">Map</a></p></div></li>
@@ -546,11 +529,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
   <h3 class="eat-h">Where to eat on Monday</h3>
   <div class="eat">
-    <div class="card"><div class="meal">Breakfast · Tsukiji</div><div class="nm">Tsukiji Yamachou or Shouro: tamagoyaki</div><div class="tags"><span class="tag">¥</span><span class="tag">Short queue</span><span class="tag">Cash</span></div><p>Sweet rolled omelette on a stick, or Shouro's tamagoyaki sandwich (about ¥400). Eat it by the stall, because walking while eating isn't allowed.</p><div class="pesc"><b>Pescatarian:</b> yes, it's egg.</div><div class="links"><a href="https://www.gotokyo.org/en/story/guide/tsukijioutermarket/index.html" target="_blank" rel="noopener">GO TOKYO guide</a> <a href="https://www.timeout.com/tokyo/restaurants/top-15-tsukiji-street-snacks" target="_blank" rel="noopener">Time Out snacks</a></div></div>
-    <div class="card"><div class="meal">Breakfast · Tsukiji</div><div class="nm">Tsukiji Koromo Sushi or Sushi Sei</div><div class="tags"><span class="tag">¥¥</span><span class="tag">Walk-in</span><span class="tag">Cash likely</span></div><p>Sit down for proper morning sushi. Koromo does seafood bowls (kaisendon) from ¥1,650 and morning nigiri sets from ¥1,540, 08:30–12:00. Sushi Sei has an 11-piece omakase for ¥3,850.</p><div class="pesc"><b>Pescatarian:</b> ideal. Everything is fish, egg or veg.</div><div class="links"><a href="https://www.timeout.com/tokyo/restaurants/breakfast-at-tsukiji" target="_blank" rel="noopener">Time Out breakfast list</a></div></div>
-    <div class="card"><div class="meal">Breakfast · Tsukiji</div><div class="nm">Grilled scallops, onigiri and tuna bowls</div><div class="tags"><span class="tag">¥</span><span class="tag">Cash</span></div><p>Kakigoya grilled scallops (¥600 each) and oysters. Onigiri-ya Marutoyo rice balls from ¥275, filled with tuna, mackerel, clams or octopus. Tekkaya Hiei tuna bowls on the 3rd floor of Uogashi Shokudo open at 10:00.</p><div class="pesc"><b>Pescatarian:</b> all fine. Skip Kitsuneya's horumon-don, which is offal.</div><div class="links"><a href="https://www.timeout.com/tokyo/restaurants/top-15-tsukiji-street-snacks" target="_blank" rel="noopener">Time Out snacks</a></div></div>
-    <div class="card"><div class="meal">Lunch · Asakusa</div><div class="nm">Daikokuya Tempura, main shop</div><div class="tags"><span class="tag">¥¥</span><span class="tag">No booking</span><span class="tag warn">Queue 30–45 min</span><span class="tag warn">Cash only</span></div><p>Tendon since 1887: tempura over rice in a dark, sweet soy sauce, fried in sesame oil. 11:00–20:00 daily. 1-38-10 Asakusa, 4 minutes from Asakusa exit 1. Recent reviews report up to an hour at dinner, so join the line by 12:45.</p><div class="pesc"><b>Pescatarian:</b> the whole menu works. Ebi tendon C has four prawns (¥2,700). Tendon A (¥2,300) has a prawn, mixed seafood and vegetable kakiage, and kisu (whiting). Tendon B (¥2,500) has two prawns and kakiage. Or get the tempura on a plate (¥2,450–2,700). The sauce likely has fish stock, which is fine for a pescatarian.</div><div class="links"><a href="https://www.gltjp.com/en/directory/item/10627" target="_blank" rel="noopener">GLTJP</a> <a href="https://danielfooddiary.com/2025/04/07/daikokuyatempura/" target="_blank" rel="noopener">Menu and photos</a> <a href="https://www.tripadvisor.com/Restaurant_Review-g14134311-d1690560-Reviews-Daikokuya_Tempura-Asakusa_Taito_Tokyo_Tokyo_Prefecture_Kanto.html" target="_blank" rel="noopener">TripAdvisor</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Daikokuya+Tempura+Asakusa" target="_blank" rel="noopener">Map</a></div></div>
-    <div class="card"><div class="meal">Lunch backup · Asakusa</div><div class="nm">Daikokuya annex (Bekkan)</div><div class="tags"><span class="tag">¥¥</span><span class="tag">Shorter queue</span><span class="tag warn">Cash, probably</span></div><p>The same restaurant's second shop, a street over at 1-31-11 Asakusa, with set menus. Visitors suggest it when the main shop's line is long. One visitor reports about ¥2,100–2,550 and 11:00–19:00, which I couldn't confirm.</p><div class="pesc"><b>Pescatarian:</b> same tendon and tempura as the main shop.</div><div class="links"><a href="https://mapstr.com/place/88dLdt8gw0g" target="_blank" rel="noopener">Mapstr</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Daikokuya+Tempura+Bekkan+Asakusa" target="_blank" rel="noopener">Map</a></div></div>
+    <div class="card"><div class="meal">Breakfast · Iidabashi</div><div class="nm">Konbini breakfast</div><div class="tags"><span class="tag">¥</span><span class="tag">No queue</span></div><p>A 7-Eleven or Lawson egg sandwich (tamago sando), onigiri and hot coffee on the way to the station. About ¥500 (~£2.50), and genuinely good.</p><div class="pesc"><b>Pescatarian:</b> egg sandwich, and salmon, tuna-mayo or kombu onigiri.</div></div>
+    <div class="card"><div class="meal">Lunch · Azabudai Hills</div><div class="nm">Azabudai Hills Market and cafés</div><div class="tags"><span class="tag">¥¥</span><span class="tag">Walk-in</span><span class="tag">Indoors</span></div><p>The food floor under the towers has delis, bakeries and seafood counters, and there are cafés and restaurants upstairs. Right next to teamLab, so no going out in the rain.</p><div class="pesc"><b>Pescatarian:</b> easy. Sushi and seafood bowls, onigiri, bakeries and salads.</div><div class="links"><a href="https://www.azabudai-hills.com/en/" target="_blank" rel="noopener">Azabudai Hills</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Azabudai+Hills+Market" target="_blank" rel="noopener">Map</a></div></div>
     <div class="card"><div class="meal">Late lunch · Shibuya</div><div class="nm">Uobei Shibuya Dogenzaka 魚べい</div><div class="tags"><span class="tag">¥</span><span class="tag">No booking</span><span class="tag">Take a number at the door</span></div><p>Order on the touchscreen at your seat (English menu) and each plate shoots along a rail to you. Plates from about ¥110–¥120, roughly ¥2,000 a head. Open daily, about 10:30–23:00 (Time Out lists 11:00 on weekdays). Mostly counter seats, so you may sit in pairs. 2-29-11 Dogenzaka, phone 03-3462-0241. If the line is long, take a ticket and walk round, or come back after the Blue Cave for an early dinner.</p><div class="pesc"><b>Pescatarian:</b> easy. Nearly everything is fish and seafood, plus tamago, cucumber and natto rolls, inari and miso soup. Skip the beef and chicken plates.</div><div class="links"><a href="https://www.genkisushi.co.jp/uobei/" target="_blank" rel="noopener">Official</a> <a href="https://www.timeout.com/tokyo/restaurants/uobei" target="_blank" rel="noopener">Time Out</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Uobei+Shibuya+Dogenzaka" target="_blank" rel="noopener">Map</a></div></div>
     <div class="card"><div class="meal">Dinner · Shibuya</div><div class="nm">Nonbei Yokocho</div><div class="tags"><span class="tag">¥¥</span><span class="tag">Walk-in</span><span class="tag">Seat charge common</span></div><p>Two lanes of about 39 tiny bars. Split into pairs if a bar is small. Typically 18:00 to midnight. 1-25 Shibuya.</p><div class="pesc"><b>Pescatarian:</b> hit and miss, since many are yakitori bars. Look for one grilling fish or serving oden. Ask "sakana wa arimasu ka?" (do you have fish?).</div><div class="links"><a href="https://www.tripadvisor.com/Attraction_Review-g1066456-d15872248-Reviews-Shibuya_Nonbei_Yokocho-Shibuya_Tokyo_Tokyo_Prefecture_Kanto.html" target="_blank" rel="noopener">TripAdvisor</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Nonbei+Yokocho+Shibuya" target="_blank" rel="noopener">Map</a></div></div>
     <div class="card"><div class="meal">Dinner · Shibuya</div><div class="nm">Uobei Shibuya Dogenzaka</div><div class="tags"><span class="tag">¥</span><span class="tag">Walk-in</span><span class="tag">Queue at peak</span></div><p>"Bullet train" sushi: order on a touch screen and it shoots out on a track. About ¥110 a plate. 11:00–23:00. 2-29-11 Dogenzaka.</p><div class="pesc"><b>Pescatarian:</b> excellent. Most of the menu is fish.</div><div class="links"><a href="https://www.timeout.com/tokyo/restaurants/uobei" target="_blank" rel="noopener">Time Out</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Uobei+Shibuya+Dogenzaka" target="_blank" rel="noopener">Map</a></div></div>
@@ -564,95 +544,93 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <section class="day" id="tue">
   <div class="dayhead">
     <div class="eyebrow">Day 3 · Tuesday 15 December</div>
-    <h2>Ginza shopping, the Imperial Palace gardens, an early night</h2>
+    <h2>Tsukiji, the Imperial Palace gardens, then Ginza</h2>
   </div>
-  <section class="mapcard" aria-label="Route map, tue"><svg viewBox="0 0 920 600" role="img" aria-labelledby="maptitle3">
-  <title id="maptitle3">Route map for Tuesday: Iidabashi to Ginza, the Imperial Palace East Gardens, back to Iidabashi and Kagurazaka</title>
-  <rect x="0" y="0" width="920" height="600" fill="var(--land)"/>
-  <ellipse cx="320" cy="340" rx="110" ry="120" fill="var(--park)"/>
-  <text class="lbl sm" x="300" y="400" text-anchor="middle">Imperial Palace</text>
-  <ellipse cx="440" cy="230" rx="55" ry="40" fill="var(--park)"/>
-  <path d="M680 320 L680 540" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
-  <path d="M200 110 L170 250 L230 470 L480 470 L560 320 L680 320" stroke="var(--yurakucho)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M650 410 L610 290 L540 200" stroke="var(--marunouchi)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M540 200 L470 230 L400 160" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M400 160 L300 120 L200 110" stroke="var(--tozai)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <section class="mapcard" aria-label="Route map, tue"><svg viewBox="0 0 920 680" role="img" aria-labelledby="maptitle3">
+  <title id="maptitle3">Route map for Tuesday: Iidabashi to Tsukiji, the Imperial Palace East Gardens, Ginza, back to Iidabashi and Kagurazaka</title>
+  <rect x="0" y="0" width="920" height="680" fill="var(--land)"/>
+  <ellipse cx="320" cy="360" rx="110" ry="110" fill="var(--park)"/>
+  <text class="lbl sm" x="300" y="420" text-anchor="middle">Imperial Palace</text>
+  <ellipse cx="430" cy="255" rx="55" ry="40" fill="var(--park)"/>
+  <path d="M200 110 L500 80 L870 180 L870 400" stroke="var(--oedo)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M870 400 L780 470" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M780 470 L560 470" stroke="var(--hibiya)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M560 470 L500 260" stroke="var(--chiyoda)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M500 260 L430 255" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M500 260 L620 330 L650 380" stroke="var(--marunouchi)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M650 380 L600 560 L200 560 L140 300 L200 110" stroke="var(--yurakucho)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M200 110 L110 75" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M680 320 L680 525" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M680 390 L650 410" stroke="var(--ai)" stroke-width="3" stroke-dasharray="1 6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <text class="sc" x="690" y="565" text-anchor="start" dominant-baseline="central">Chuo-dori, Ginza</text>
-  <g><rect x="41" y="318" width="119" height="24" rx="7" fill="var(--surface)" stroke="var(--yurakucho)" stroke-width="2.5"/><text x="101" y="330" text-anchor="middle" dominant-baseline="central" class="ll">Yurakucho line</text></g>
-  <g><rect x="600" y="226" width="126" height="24" rx="7" fill="var(--surface)" stroke="var(--marunouchi)" stroke-width="2.5"/><text x="663" y="238" text-anchor="middle" dominant-baseline="central" class="ll">Marunouchi line</text></g>
-  <g><rect x="255" y="108" width="90" height="24" rx="7" fill="var(--surface)" stroke="var(--tozai)" stroke-width="2.5"/><text x="300" y="120" text-anchor="middle" dominant-baseline="central" class="ll">Tozai line</text></g>
+  <g><rect x="599" y="88" width="83" height="24" rx="7" fill="var(--surface)" stroke="var(--oedo)" stroke-width="2.5"/><text x="640" y="100" text-anchor="middle" dominant-baseline="central" class="ll">Oedo line</text></g>
+  <g><rect x="641" y="458" width="97" height="24" rx="7" fill="var(--surface)" stroke="var(--hibiya)" stroke-width="2.5"/><text x="690" y="470" text-anchor="middle" dominant-baseline="central" class="ll">Hibiya line</text></g>
+  <g><rect x="416" y="368" width="104" height="24" rx="7" fill="var(--surface)" stroke="var(--chiyoda)" stroke-width="2.5"/><text x="468" y="380" text-anchor="middle" dominant-baseline="central" class="ll">Chiyoda line</text></g>
+  <g><rect x="590" y="288" width="126" height="24" rx="7" fill="var(--surface)" stroke="var(--marunouchi)" stroke-width="2.5"/><text x="653" y="300" text-anchor="middle" dominant-baseline="central" class="ll">Marunouchi line</text></g>
+  <g><rect x="321" y="548" width="119" height="24" rx="7" fill="var(--surface)" stroke="var(--yurakucho)" stroke-width="2.5"/><text x="380" y="560" text-anchor="middle" dominant-baseline="central" class="ll">Yurakucho line</text></g>
   <circle cx="200" cy="110" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
   <text class="sn" x="188" y="134" text-anchor="end" dominant-baseline="central">Iidabashi</text>
-  <text class="sc" x="188" y="149" text-anchor="end" dominant-baseline="central">Y13 · T06</text>
-  <circle cx="680" cy="320" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
-  <text class="sn" x="680" y="290" text-anchor="middle" dominant-baseline="central">Ginza-itchome</text>
-  <text class="sc" x="680" y="305" text-anchor="middle" dominant-baseline="central">Y19</text>
-  <circle cx="650" cy="410" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
-  <text class="sn" x="636" y="410" text-anchor="end" dominant-baseline="central">Ginza</text>
-  <text class="sc" x="636" y="425" text-anchor="end" dominant-baseline="central">M16</text>
-  <circle cx="610" cy="290" r="6" fill="var(--surface)" stroke="var(--fg)" stroke-width="2.5"/>
-  <text class="sn" x="598" y="290" text-anchor="end" dominant-baseline="central">Tokyo</text>
-  <text class="sc" x="598" y="305" text-anchor="end" dominant-baseline="central">M17</text>
-  <circle cx="540" cy="200" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
-  <text class="sn" x="554" y="186" text-anchor="start" dominant-baseline="central">Otemachi</text>
-  <text class="sc" x="554" y="201" text-anchor="start" dominant-baseline="central">M18</text>
-  <circle cx="400" cy="160" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
-  <text class="sn" x="414" y="150" text-anchor="start" dominant-baseline="central">Takebashi</text>
-  <text class="sc" x="414" y="165" text-anchor="start" dominant-baseline="central">T08</text>
+  <text class="sc" x="188" y="149" text-anchor="end" dominant-baseline="central">E06 · Y13</text>
+  <circle cx="870" cy="400" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="830" y="424" text-anchor="start" dominant-baseline="central">Tsukijishijo</text>
+  <text class="sc" x="830" y="439" text-anchor="start" dominant-baseline="central">E18</text>
+  <circle cx="780" cy="470" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="780" y="494" text-anchor="middle" dominant-baseline="central">Tsukiji</text>
+  <circle cx="560" cy="470" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="546" y="486" text-anchor="end" dominant-baseline="central">Hibiya</text>
+  <text class="sc" x="546" y="501" text-anchor="end" dominant-baseline="central">C09</text>
+  <circle cx="500" cy="260" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="514" y="246" text-anchor="start" dominant-baseline="central">Otemachi</text>
+  <text class="sc" x="514" y="261" text-anchor="start" dominant-baseline="central">C11 · M18</text>
+  <circle cx="650" cy="380" r="8" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
+  <text class="sn" x="664" y="374" text-anchor="start" dominant-baseline="central">Ginza</text>
+  <text class="sc" x="664" y="389" text-anchor="start" dominant-baseline="central">M16 · Y19 (Ginza-itchome)</text>
   <rect x="187" y="42" width="26" height="26" rx="6" fill="var(--ai)"/><text x="200" y="56" text-anchor="middle" dominant-baseline="central" font-family="var(--display)" font-weight="900" font-size="14" fill="var(--surface)">H</text>
   <text class="st" x="220" y="53" text-anchor="start" dominant-baseline="central">Hotel Metropolitan Edmont</text>
-  <text class="sc" x="220" y="69" text-anchor="start" dominant-baseline="central">Step 7 · back 16:15</text>
-  <circle cx="680" cy="345" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
-  <rect x="690" y="334" width="60" height="22" rx="11" fill="var(--ai)"/><text x="720" y="345" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 1</text>
-  <text class="st" x="756" y="345" dominant-baseline="central">Itoya</text>
-  <text class="sc" x="756" y="360" dominant-baseline="central">10:00</text>
-  <circle cx="680" cy="390" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
-  <rect x="690" y="379" width="60" height="22" rx="11" fill="var(--ai)"/><text x="720" y="390" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 2</text>
-  <text class="st" x="756" y="390" dominant-baseline="central">Wako · Grand Seiko</text>
-  <text class="sc" x="756" y="405" dominant-baseline="central">11:00</text>
-  <circle cx="680" cy="435" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
-  <rect x="690" y="424" width="60" height="22" rx="11" fill="var(--ai)"/><text x="720" y="435" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 5</text>
-  <text class="st" x="756" y="435" dominant-baseline="central">Mitsukoshi</text>
-  <text class="sc" x="756" y="450" dominant-baseline="central">13:35 · food hall</text>
-  <circle cx="680" cy="480" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
-  <rect x="690" y="469" width="60" height="22" rx="11" fill="var(--ai)"/><text x="720" y="480" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 3</text>
-  <text class="st" x="756" y="480" dominant-baseline="central">Uniqlo · Ginza Six</text>
-  <text class="sc" x="756" y="495" dominant-baseline="central">11:50</text>
-  <circle cx="680" cy="525" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
-  <rect x="690" y="514" width="60" height="22" rx="11" fill="var(--ai)"/><text x="720" y="525" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 4</text>
-  <text class="st" x="756" y="525" dominant-baseline="central">Lunch</text>
-  <text class="sc" x="756" y="540" dominant-baseline="central">12:35</text>
-  <circle cx="470" cy="230" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
-  <rect x="440" y="241" width="60" height="22" rx="11" fill="var(--ai)"/><text x="470" y="252" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 6</text>
-  <text class="st" x="470" y="276" text-anchor="middle" dominant-baseline="central">East Gardens</text>
-  <text class="sc" x="470" y="292" text-anchor="middle" dominant-baseline="central">14:20 · in at Ote-mon</text>
+  <text class="sc" x="220" y="69" text-anchor="start" dominant-baseline="central">Step 8 · back about 17:00</text>
+  <circle cx="855" cy="330" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="629" y="319" width="60" height="22" rx="11" fill="var(--ai)"/><text x="659" y="330" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 1</text>
+  <text class="st" x="695" y="330" dominant-baseline="central">Tsukiji Outer Market</text>
+  <text class="sc" x="695" y="345" dominant-baseline="central">08:30 · breakfast</text>
+  <circle cx="430" cy="255" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
+  <rect x="400" y="222" width="60" height="22" rx="11" fill="var(--ai)"/><text x="430" y="233" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 2</text>
+  <text class="st" x="430" y="211" text-anchor="middle" dominant-baseline="central">East Gardens</text>
+  <text class="sc" x="430" y="195" text-anchor="middle" dominant-baseline="central">11:00 · in at Ote-mon</text>
+  <rect x="660" y="524" width="60" height="22" rx="11" fill="var(--ai)"/><text x="690" y="535" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 3</text>
+  <text class="st" x="726" y="535" dominant-baseline="central">Lunch in Ginza</text>
+  <rect x="660" y="552" width="60" height="22" rx="11" fill="var(--ai)"/><text x="690" y="563" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 4</text>
+  <text class="st" x="726" y="563" dominant-baseline="central">Itoya</text>
+  <rect x="660" y="580" width="60" height="22" rx="11" fill="var(--ai)"/><text x="690" y="591" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 5</text>
+  <text class="st" x="726" y="591" dominant-baseline="central">Wako · Grand Seiko</text>
+  <rect x="660" y="608" width="60" height="22" rx="11" fill="var(--ai)"/><text x="690" y="619" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 6</text>
+  <text class="st" x="726" y="619" dominant-baseline="central">Uniqlo · Ginza Six</text>
+  <rect x="660" y="636" width="60" height="22" rx="11" fill="var(--ai)"/><text x="690" y="647" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 7</text>
+  <text class="st" x="726" y="647" dominant-baseline="central">Mitsukoshi food hall</text>
   <circle cx="110" cy="75" r="6" fill="var(--ai)" stroke="var(--surface)" stroke-width="2"/>
-  <rect x="80" y="42" width="60" height="22" rx="11" fill="var(--ai)"/><text x="110" y="53" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 8</text>
+  <rect x="80" y="42" width="60" height="22" rx="11" fill="var(--ai)"/><text x="110" y="53" text-anchor="middle" dominant-baseline="central" class="sp" fill="var(--surface)">Step 9</text>
   <text class="st" x="110" y="31" text-anchor="middle" dominant-baseline="central">Kagurazaka</text>
   <text class="sc" x="110" y="15" text-anchor="middle" dominant-baseline="central">18:30 dinner</text>
-  <text class="sc" x="16" y="588" text-anchor="start" dominant-baseline="central">Schematic, not to scale. The shops on Chuo-dori are a few minutes apart.</text>
+  <text class="sc" x="16" y="668" text-anchor="start" dominant-baseline="central">Schematic, not to scale.</text>
 </svg><div class="mapfoot"><span>Lines are drawn in their own colours and named on the map. Station numbers match the platform signs. Step numbers match the list below. On a phone, swipe the map sideways.</span></div></section>
   <ol class="mini">
-    <li class="go"><div class="t">09:40</div><div class="lns"><span class="ln" style="--c:var(--yurakucho)">Y</span><span>Yurakucho line <span class="code">Iidabashi Y13</span> to <span class="code">Ginza-itchome Y19</span>, 6 stops, about 10 minutes.</span></div></li>
-    <li class="s"><div class="t">10:00</div><div class="w"><b>Itoya</b><p>Twelve floors of stationery. Good for presents. 2-7-15 Ginza. <a href="https://www.ito-ya.co.jp/" target="_blank" rel="noopener">Official</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=G.Itoya+Ginza" target="_blank" rel="noopener">Map</a></p></div></li>
-    <li class="s"><div class="t">11:00</div><div class="w"><b>Wako and Seiko House, plus Grand Seiko</b><p>The clock tower building, 11:00–19:00. Watches on 1F, and Grand Seiko on 2F (or Namiki-dori, so check which). <a href="https://www.seiko.co.jp/en/seiko_house_ginza/access/" target="_blank" rel="noopener">Seiko House</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Wako+Ginza" target="_blank" rel="noopener">Map</a></p></div></li>
-    <li class="s"><div class="t">11:50</div><div class="w"><b>Uniqlo Ginza and Ginza Six</b><p>Twelve floors of Uniqlo, 11:00–21:00. Ginza Six shops 10:30–20:30. <a href="https://www.timeout.com/tokyo/shopping/uniqlo-ginza" target="_blank" rel="noopener">Time Out</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Uniqlo+Ginza" target="_blank" rel="noopener">Map</a></p></div></li>
-    <li class="s"><div class="t">12:35</div><div class="w"><b>Lunch in Ginza</b><p>See below.</p></div></li>
-    <li class="s"><div class="t">13:35</div><div class="w"><b>Mitsukoshi food hall (or Matsuya)</b><p>Boxed sweets, teas and Kit Kats as edible presents. Keep them sealed for the tax refund. <a href="https://cp.mistore.jp/global/en/ginza/topic/news032.html" target="_blank" rel="noopener">Mitsukoshi</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Ginza+Mitsukoshi" target="_blank" rel="noopener">Map</a></p></div></li>
-    <li class="go"><div class="t">14:05</div><div class="lns"><span class="ln" style="--c:var(--marunouchi)">M</span><span>Marunouchi line <span class="code">Ginza M16</span> to <span class="code">Otemachi M18</span>, 2 stops, then 5 minutes to the Ote-mon gate.</span></div></li>
-    <li class="s"><div class="t">14:20</div><div class="w"><b>Imperial Palace East Gardens</b><p>Edo Castle's walls, gardens and keep base. Free. 09:00–16:00, last entry 15:30. Closed Mondays and Fridays, so Tuesday is open. <a href="https://www.kikuyou.or.jp/higashigyoen/en.html" target="_blank" rel="noopener">Official</a> · <a href="https://www.tripadvisor.com/--d320625.html" target="_blank" rel="noopener">TripAdvisor</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Otemon+Gate+Imperial+Palace+East+Gardens" target="_blank" rel="noopener">Map</a></p></div></li>
-    <li class="go"><div class="t">15:45</div><div class="lns"><span class="ln" style="--c:var(--tozai)">T</span><span>Out of Hirakawa-mon to <span class="code">Takebashi T08</span>, then Tozai line 2 stops to <span class="code">Iidabashi T06</span>.</span></div></li>
-    <li class="s"><div class="t">16:15</div><div class="w"><b>Hotel: confirm the 05:30 taxi, start packing</b><p>Keep your shopping and receipts where you can reach them at the airport.</p></div></li>
+    <li class="go"><div class="t">08:00</div><div class="lns"><span class="ln" style="--c:var(--oedo)">E</span><span>Oedo line <span class="code">Iidabashi E06</span> to <span class="code">Tsukijishijo E18</span>, numbers counting up, no change. About 25 minutes.</span></div></li>
+    <li class="s"><div class="t">08:30</div><div class="w"><b>Tsukiji Outer Market, breakfast</b><p>Graze stall to stall. Cash. Public hours 09:00–14:00. Closed Sundays and Wednesdays, but Tuesday is fine. <a href="https://www.tsukiji.or.jp/english/calendar/" target="_blank" rel="noopener">Official</a> · <a href="https://www.tripadvisor.com/Attraction_Review-g14129610-d1373675-Reviews-Tsukiji_Jogai_Market-Tsukiji_Chuo_Tokyo_Tokyo_Prefecture_Kanto.html" target="_blank" rel="noopener">TripAdvisor</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Tsukiji+Outer+Market+Tokyo" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="go"><div class="t">10:30</div><div class="lns"><span class="ln" style="--c:var(--hibiya)">H</span><span>Hibiya line from Tsukiji 3 stops to Hibiya</span><span class="ln" style="--c:var(--chiyoda)">C</span><span>Chiyoda line <span class="code">Hibiya C09</span> to <span class="code">Otemachi C11</span>, then 5 minutes to the Ote-mon gate. About 25 minutes, or a taxi for about ¥1,500 (~£8).</span></div></li>
+    <li class="s"><div class="t">11:00</div><div class="w"><b>Imperial Palace East Gardens</b><p>Edo Castle's walls, gardens and keep base. Free. 09:00–16:00, last entry 15:30. Closed Mondays and Fridays, so Tuesday is open. <a href="https://www.kikuyou.or.jp/higashigyoen/en.html" target="_blank" rel="noopener">Official</a> · <a href="https://www.tripadvisor.com/--d320625.html" target="_blank" rel="noopener">TripAdvisor</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Otemon+Gate+Imperial+Palace+East+Gardens" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="go"><div class="t">12:15</div><div class="lns"><span class="ln" style="--c:var(--marunouchi)">M</span><span>Marunouchi line <span class="code">Otemachi M18</span> to <span class="code">Ginza M16</span>, 2 stops.</span></div></li>
+    <li class="s"><div class="t">12:45</div><div class="w"><b>Lunch in Ginza</b><p>See below.</p></div></li>
+    <li class="s"><div class="t">13:45</div><div class="w"><b>Itoya</b><p>Twelve floors of stationery. Good for presents. 2-7-15 Ginza. <a href="https://www.ito-ya.co.jp/" target="_blank" rel="noopener">Official</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=G.Itoya+Ginza" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">14:30</div><div class="w"><b>Wako and Seiko House, plus Grand Seiko</b><p>The clock tower building, 11:00–19:00. Watches on 1F, and Grand Seiko on 2F (or Namiki-dori, so check which). <a href="https://www.seiko.co.jp/en/seiko_house_ginza/access/" target="_blank" rel="noopener">Seiko House</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Wako+Ginza" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">15:15</div><div class="w"><b>Uniqlo Ginza and Ginza Six</b><p>Twelve floors of Uniqlo, 11:00–21:00. Ginza Six shops 10:30–20:30. <a href="https://www.timeout.com/tokyo/shopping/uniqlo-ginza" target="_blank" rel="noopener">Time Out</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Uniqlo+Ginza" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="s"><div class="t">16:00</div><div class="w"><b>Mitsukoshi food hall (or Matsuya)</b><p>Boxed sweets, teas and Kit Kats as edible presents. Keep them sealed for the tax refund. <a href="https://cp.mistore.jp/global/en/ginza/topic/news032.html" target="_blank" rel="noopener">Mitsukoshi</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Ginza+Mitsukoshi" target="_blank" rel="noopener">Map</a></p></div></li>
+    <li class="go"><div class="t">16:40</div><div class="lns"><span class="ln" style="--c:var(--yurakucho)">Y</span><span>Yurakucho line <span class="code">Ginza-itchome Y19</span> to <span class="code">Iidabashi Y13</span>, 6 stops, about 10 minutes.</span></div></li>
+    <li class="s"><div class="t">17:00</div><div class="w"><b>Hotel: confirm the 05:30 taxi, start packing</b><p>Keep your shopping and receipts where you can reach them at the airport.</p></div></li>
     <li class="s"><div class="t">18:30</div><div class="w"><b>Last dinner in Kagurazaka</b><p>Five minutes' walk from the hotel. See below.</p></div></li>
     <li class="s"><div class="t">20:30</div><div class="w"><b>Pack and sleep</b><p>Alarm 05:00.</p></div></li>
   </ol>
 
   <h3 class="eat-h">Where to eat on Tuesday</h3>
   <div class="eat">
-    <div class="card"><div class="meal">Breakfast · Iidabashi</div><div class="nm">Konbini breakfast</div><div class="tags"><span class="tag">¥</span><span class="tag">No queue</span></div><p>A 7-Eleven or Lawson egg sandwich (tamago sando), onigiri and hot coffee. About ¥500, and genuinely good.</p><div class="pesc"><b>Pescatarian:</b> egg sandwich, and salmon, tuna-mayo or kombu onigiri.</div></div>
+    <div class="card"><div class="meal">Breakfast · Tsukiji</div><div class="nm">Tsukiji Yamachou or Shouro: tamagoyaki</div><div class="tags"><span class="tag">¥</span><span class="tag">Short queue</span><span class="tag">Cash</span></div><p>Sweet rolled omelette on a stick, or Shouro's tamagoyaki sandwich (about ¥400). Eat it by the stall, because walking while eating isn't allowed.</p><div class="pesc"><b>Pescatarian:</b> yes, it's egg.</div><div class="links"><a href="https://www.gotokyo.org/en/story/guide/tsukijioutermarket/index.html" target="_blank" rel="noopener">GO TOKYO guide</a> <a href="https://www.timeout.com/tokyo/restaurants/top-15-tsukiji-street-snacks" target="_blank" rel="noopener">Time Out snacks</a></div></div>
+    <div class="card"><div class="meal">Breakfast · Tsukiji</div><div class="nm">Tsukiji Koromo Sushi or Sushi Sei</div><div class="tags"><span class="tag">¥¥</span><span class="tag">Walk-in</span><span class="tag">Cash likely</span></div><p>Sit down for proper morning sushi. Koromo does seafood bowls (kaisendon) from ¥1,650 and morning nigiri sets from ¥1,540, 08:30–12:00. Sushi Sei has an 11-piece omakase for ¥3,850.</p><div class="pesc"><b>Pescatarian:</b> ideal. Everything is fish, egg or veg.</div><div class="links"><a href="https://www.timeout.com/tokyo/restaurants/breakfast-at-tsukiji" target="_blank" rel="noopener">Time Out breakfast list</a></div></div>
+    <div class="card"><div class="meal">Breakfast · Tsukiji</div><div class="nm">Grilled scallops, onigiri and tuna bowls</div><div class="tags"><span class="tag">¥</span><span class="tag">Cash</span></div><p>Kakigoya grilled scallops (¥600 each) and oysters. Onigiri-ya Marutoyo rice balls from ¥275, filled with tuna, mackerel, clams or octopus. Tekkaya Hiei tuna bowls on the 3rd floor of Uogashi Shokudo open at 10:00.</p><div class="pesc"><b>Pescatarian:</b> all fine. Skip Kitsuneya's horumon-don, which is offal.</div><div class="links"><a href="https://www.timeout.com/tokyo/restaurants/top-15-tsukiji-street-snacks" target="_blank" rel="noopener">Time Out snacks</a></div></div>
     <div class="card"><div class="meal">Lunch · Ginza</div><div class="nm">Sushi no Midori, Ginza</div><div class="tags"><span class="tag">¥¥</span><span class="tag">Walk-in</span><span class="tag warn">Queue</span></div><p>Much-loved good-value sushi, with lunch from about ¥2,000. 11:00–22:00. It's at the Shimbashi end of Ginza, 5 minutes from Shimbashi exit 5. Expect to queue at noon.</p><div class="pesc"><b>Pescatarian:</b> ideal. Everything is fish or seafood.</div><div class="links"><a href="https://jw-webmagazine.com/tips/ginza-restaurant-guide-vol-5-sushi-no-midori-bc3f08c23675/" target="_blank" rel="noopener">JW guide</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Sushi+no+Midori+Ginza" target="_blank" rel="noopener">Map</a></div></div>
     <div class="card"><div class="meal">Lunch · Ginza</div><div class="nm">Beer Hall Lion, Ginza 7-chome</div><div class="tags"><span class="tag">¥¥</span><span class="tag">Walk-in</span></div><p>Japan's oldest beer hall, with a 1930s mosaic interior. Draft beer, fried chicken and pretzels. A few minutes from Uniqlo.</p><div class="pesc"><b>Pescatarian:</b> the menu is mainly meat. Check the menu for fish or seafood dishes. There are pretzels and salads too.</div><div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Beer+Hall+Lion+Ginza+7-chome" target="_blank" rel="noopener">Map</a></div></div>
     <div class="card"><div class="meal">Lunch · Ginza</div><div class="nm">Ginza Six 13F restaurants</div><div class="tags"><span class="tag">¥¥–¥¥¥</span><span class="tag">Some bookable</span></div><p>A floor of restaurants above the mall, 11:00–23:00, and dry if it's raining. 6-10-1 Ginza.</p><div class="pesc"><b>Pescatarian:</b> lots of choice, including sushi, tempura and soba.</div><div class="links"><a href="https://www.ginza.jp/en/?p=12686" target="_blank" rel="noopener">Ginza Six</a></div></div>
@@ -689,7 +667,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div class="notes">
     <div class="note"><b>Dashi is everywhere.</b> Japanese stock is usually made from bonito (fish), so it's fine for a pescatarian. The thing to watch is ramen: almost every broth uses pork or chicken. On this trip the safe ramen is Soranoiro's veggie bowl on Sunday.</div>
     <div class="note"><b>Useful phrases:</b> "Niku nashi de" (without meat). "Sakana wa daijoubu desu" (fish is fine). "Kore wa niku ga haitte imasu ka?" (does this have meat in it?).</div>
-    <div class="note"><b>Cash and queues.</b> Daikokuya and most Tsukiji stalls are cash only, so draw yen on Sunday. Queues in Japan move fast and walk-ins are normal. Only the Kagurazaka sushi counter really needs booking. Don't tip.</div>
+    <div class="note"><b>Cash and queues.</b> Most Tsukiji stalls are cash only, so draw yen on Sunday. Queues in Japan move fast and walk-ins are normal. Only the Kagurazaka sushi counter really needs booking. Don't tip.</div>
   </div>
 </section>
 
@@ -699,7 +677,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="note"><b>What Damascus is.</b> Dozens of layers of different steels forged together, then etched so the wavy pattern shows. The pattern is the outer layers and is mostly for looks. The cutting edge is a harder core steel in the middle: look for <b>VG10</b> (tough, easy to look after) or <b>SG2 / R2</b> (sharper, keeps its edge longer). Stainless Damascus with a western-style handle is the easiest for everyday cooking.</div>
     <div class="note"><b>Rough prices for a 20–21 cm gyuto (chef's knife).</b> Factory-made (Tojiro, Kai/Shun): ¥15,000–20,000 (~£75–~£100). Handmade from Sakai or Echizen: ¥25,000–50,000 (~£125–~£250). For comparison, the Miyabi 5000FCD 20 cm gyuto lists at ¥23,100 (~£115) in Japan, against ~£259 full price in the UK. Prices are a rough guide from 6 Dec, not checked in the shops.</div>
     <div class="note"><b>Tax back.</b> Spend over ¥5,000 (~£25) in one shop and show your passport: the 10% consumption tax comes back as a refund at the airport on the way out.</div>
-    <div class="note"><b>Where.</b> <b>Kappabashi</b>, the kitchen street between Ueno and Asakusa, is the best choice: Kama-Asa, Tsubaya and Kamata have walls of Damascus knives, let you hold them, and engrave a name free while you wait. Most close around 17:30. <a href="https://tokyocheapo.com/shopping-2/kappabashi-knife-shopping-tokyo/" target="_blank" rel="noopener">Tokyo Cheapo guide</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Kappabashi+Dougu+Street+Tokyo" target="_blank" rel="noopener">Map</a><br><b>Aritsugu</b> in the Tsukiji outer market (Monday morning) is famous but mostly sells traditional plain and carbon-steel blades. <b>Ginza</b> department stores (Tuesday), such as Mitsukoshi and Matsuya, have Shun and Miyabi counters.</div>
+    <div class="note"><b>Where.</b> <b>Kappabashi</b>, the kitchen street between Ueno and Asakusa, is the best choice: Kama-Asa, Tsubaya and Kamata have walls of Damascus knives, let you hold them, and engrave a name free while you wait. Most close around 17:30. <a href="https://tokyocheapo.com/shopping-2/kappabashi-knife-shopping-tokyo/" target="_blank" rel="noopener">Tokyo Cheapo guide</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Kappabashi+Dougu+Street+Tokyo" target="_blank" rel="noopener">Map</a><br><b>Aritsugu</b> in the Tsukiji outer market (Tuesday morning) is famous but mostly sells traditional plain and carbon-steel blades. <b>Ginza</b> department stores (Tuesday), such as Mitsukoshi and Matsuya, have Shun and Miyabi counters.</div>
     <div class="note"><b>Getting it home.</b> Knives go in a checked suitcase, never hand luggage, for both the Sydney flight and the flight home.</div>
   </div>
 </section>

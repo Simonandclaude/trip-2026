@@ -1,4 +1,4 @@
-const CACHE='trip-b8f8df7f';
+const CACHE='trip-48685cbb';
 const FILES=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "img/esim-1-mobile-service.png", "img/esim-2-ee-roaming-off.png", "img/esim-3-roamless-line-on.png", "img/esim-4-roamless-roaming-on.png", "img/esim-5-mobile-data-roamless.png", "private/meta.json", "private/index.bin", "private/d01.bin", "private/d02.bin", "private/d03.bin", "private/d04.bin", "private/d05.bin", "private/d06.bin", "private/d07.bin", "private/d08.bin", "private/d09.bin", "private/d10.bin", "private/d11.bin", "private/d12.bin", "private/d13.bin", "private/d14.bin", "private/d15.bin", "private/d16.bin", "private/d17.bin", "private/d18.bin", "private/q01.bin", "private/q02.bin", "private/q03.bin", "private/q04.bin"];
 const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
